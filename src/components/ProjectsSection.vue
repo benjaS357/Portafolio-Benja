@@ -1,12 +1,28 @@
 <template>
   <section id="projects" class="section projects">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Proyectos</h2>
-        <p class="section-subtitle">Una selección de mis trabajos más recientes</p>
+      <div class="projects-head" v-reveal>
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="section-eyebrow">{{ t('projects.eyebrow') }}</span>
+          <h2 class="section-title">
+            {{ t('projects.title') }} <span class="serif-italic">{{ t('projects.titleAccent') }}</span>
+          </h2>
+          <p class="section-subtitle">{{ t('projects.subtitle') }}</p>
+        </div>
+
+        <!-- Search input -->
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            v-model="searchQuery"
+            type="search"
+            class="search-input"
+            :placeholder="t('projects.searchPlaceholder')"
+          />
+        </div>
       </div>
 
-      <!-- Skeleton mientras carga la data -->
+      <!-- Skeleton -->
       <div v-if="loading" class="projects-grid" aria-busy="true">
         <div v-for="n in 6" :key="'sk-' + n" class="project-card sk-card">
           <div class="skeleton sk-thumb"></div>
@@ -18,71 +34,85 @@
         </div>
       </div>
 
-      <!-- Category filters -->
-      <div v-if="!loading" class="project-filters">
-        <button
-          v-for="cat in visibleCategories"
-          :key="cat.value"
-          class="filter-btn"
-          :class="{ active: activeFilter === cat.value }"
-          @click="activeFilter = cat.value"
-        >
-          {{ cat.label }}
+      <!-- Filters + counter -->
+      <div v-if="!loading" class="filters-bar">
+        <div class="project-filters" role="tablist">
+          <button
+            v-for="cat in visibleCategories"
+            :key="cat.value"
+            type="button"
+            class="filter-btn"
+            :class="{ active: activeFilter === cat.value }"
+            @click="activeFilter = cat.value"
+          >
+            {{ cat.label }}
+          </button>
+        </div>
+        <span class="results-counter">
+          {{ filteredProjects.length }} {{ t('projects.projectsWord') }}
+        </span>
+      </div>
+
+      <!-- Empty state -->
+      <div v-if="!loading && !filteredProjects.length" class="empty-state">
+        <p>{{ t('projects.empty') }}</p>
+        <button type="button" class="btn btn-secondary btn-sm" @click="resetFilters">
+          {{ t('projects.clearFilters') }}
         </button>
       </div>
 
       <!-- Projects Grid -->
-      <div v-if="!loading" class="projects-grid" ref="gridRef">
-        <!-- appear: la primera tanda tambien entra escalonada, no solo al filtrar -->
-        <TransitionGroup name="project-card" appear>
-          <div
-            v-for="(project, idx) in visibleProjects"
-            :key="project.id"
-            class="project-card"
-            :class="{ 'is-featured': project.featured }"
-            :style="{ '--i': idx % PAGE }"
-            v-spotlight
-            v-tilt
-            @click="openProject(project)"
-          >
-            <div class="project-thumbnail">
-              <div v-if="project.image_url" class="project-image" :style="{ backgroundImage: `url(${project.image_url})` }"></div>
-              <!-- Sin imagen: portada generada con el tono de la categoria y el monograma del titulo -->
-              <div v-else class="project-image-placeholder" :style="placeholderStyle(project)">
-                <span class="placeholder-monogram">{{ monogram(project.title) }}</span>
-                <span v-if="project.tech_stack?.[0]" class="placeholder-tech">{{ project.tech_stack[0] }}</span>
-              </div>
-              <div class="project-overlay">
-                <span class="overlay-text">Ver detalle</span>
-              </div>
-              <span v-if="project.featured" class="project-featured-badge">Destacado</span>
+      <div v-if="!loading && filteredProjects.length" class="projects-grid" ref="gridRef">
+        <article
+          v-for="project in visibleProjects"
+          :key="project.id"
+          class="project-card"
+          :class="{ 'is-featured': project.featured }"
+          v-spotlight
+          @click="openProject(project)"
+        >
+          <div class="project-thumbnail">
+            <div v-if="project.image_url" class="project-image" :style="{ backgroundImage: `url(${project.image_url})` }"></div>
+            <div v-else class="project-image-placeholder" :style="placeholderStyle(project)">
+              <span class="placeholder-monogram">{{ monogram(project.title) }}</span>
+              <span v-if="project.tech_stack?.[0]" class="placeholder-tech">{{ project.tech_stack[0] }}</span>
             </div>
-            <div class="project-info">
-              <div class="project-badges">
-                <div class="project-category-badge">{{ getCategoryLabel(project.category) }}</div>
-                <div class="project-category-badge sub-badge" v-if="project.subcategory">{{ getCategoryLabel(project.subcategory) }}</div>
-              </div>
-              <h3 class="project-title">{{ project.title }}</h3>
-              <p class="project-desc">{{ project.short_description || project.description }}</p>
-              <div class="project-tech">
-                <span v-for="tech in (project.tech_stack || []).slice(0, 4)" :key="tech" class="tech-tag">{{ tech }}</span>
-                <span v-for="sub in (project.sub_skills || []).slice(0, 2)" :key="'s-'+sub" class="tech-tag sub-tech">{{ sub }}</span>
-              </div>
+            <div class="project-overlay">
+              <span class="overlay-pill">
+                {{ t('projects.viewDetail') }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+            <span v-if="project.featured" class="project-featured-badge">★ {{ t('projects.featured') }}</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-badges">
+              <span class="project-category-badge">{{ getCategoryLabel(project.category) }}</span>
+              <span v-if="project.subcategory" class="project-category-badge sub-badge">{{ getCategoryLabel(project.subcategory) }}</span>
+            </div>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.short_description || project.description }}</p>
+            <div class="project-tech">
+              <span v-for="tech in (project.tech_stack || []).slice(0, 4)" :key="tech" class="tech-tag">{{ tech }}</span>
+              <span v-if="(project.tech_stack || []).length > 4" class="tech-tag more-tech">+{{ project.tech_stack.length - 4 }}</span>
             </div>
           </div>
-        </TransitionGroup>
+        </article>
       </div>
 
-      <!-- Paginado: 56 tarjetas seguidas eran una pared; se muestran de a 9 -->
+      <!-- Pagination -->
       <div v-if="!loading && hiddenCount > 0" class="projects-more">
-        <button class="btn btn-secondary" @click="showMore">
-          Ver más proyectos
+        <button type="button" class="btn btn-secondary" @click="showMore">
+          {{ t('projects.showMore') }}
           <span class="more-count">+{{ Math.min(PAGE, hiddenCount) }}</span>
         </button>
-        <p class="projects-count">Mostrando {{ visibleProjects.length }} de {{ filteredProjects.length }}</p>
+        <p class="projects-count">
+          {{ t('projects.showing') }} {{ visibleProjects.length }} {{ t('projects.of') }} {{ filteredProjects.length }}
+        </p>
       </div>
       <div v-else-if="!loading && filteredProjects.length > PAGE" class="projects-more">
-        <button class="btn btn-ghost" @click="showLess">Ver menos</button>
+        <button type="button" class="btn btn-ghost" @click="showLess">{{ t('projects.showLess') }}</button>
       </div>
 
       <!-- Project Modal -->
@@ -94,16 +124,15 @@
                 <div class="project-badges">
                   <span class="project-category-badge">{{ getCategoryLabel(selectedProject.category) }}</span>
                   <span v-if="selectedProject.subcategory" class="project-category-badge sub-badge">{{ getCategoryLabel(selectedProject.subcategory) }}</span>
-                  <span v-if="selectedProject.featured" class="modal-featured">★ Destacado</span>
+                  <span v-if="selectedProject.featured" class="modal-featured">★ {{ t('projects.featured') }}</span>
                 </div>
                 <h3>{{ selectedProject.title }}</h3>
               </div>
-              <button class="modal-close" @click="selectedProject = null" aria-label="Cerrar">
+              <button type="button" class="modal-close" @click="selectedProject = null" :aria-label="t('projects.modalClose')">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
 
-            <!-- Portada: la imagen real o la misma generada de la tarjeta -->
             <div class="modal-cover" :style="selectedProject.image_url ? null : placeholderStyle(selectedProject)">
               <img v-if="selectedProject.image_url" class="modal-cover-img" :src="selectedProject.image_url" :alt="selectedProject.title" />
               <template v-else>
@@ -112,8 +141,6 @@
               </template>
             </div>
 
-            <!-- Las descripciones traen listas escritas con " - " en una sola linea:
-                 se separan en parrafo + viñetas para que se puedan leer -->
             <div class="modal-description">
               <p v-if="modalDesc.intro">{{ modalDesc.intro }}</p>
               <ul v-if="modalDesc.items.length" class="modal-desc-list">
@@ -124,39 +151,36 @@
 
             <div class="modal-tech">
               <h4 class="modal-tech-title">
-                Tecnologías
+                {{ t('projects.modalTechTitle') }}
                 <span class="modal-tech-count">{{ modalTechs.length }}</span>
               </h4>
               <div class="modal-tech-grid">
                 <div
-                  v-for="(t, i) in modalTechs"
-                  :key="t.name"
+                  v-for="(tech, i) in modalTechs"
+                  :key="tech.name"
                   class="tech-card"
-                  :class="{ 'is-sub': t.sub }"
+                  :class="{ 'is-sub': tech.sub }"
                   :style="{ '--i': i }"
-                  :title="t.name"
                 >
                   <span class="tech-card-icon">
-                    <img v-if="t.icon" :src="t.icon" :alt="t.name" loading="lazy" @error="t.icon = null" />
-                    <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <img v-if="tech.icon" :src="tech.icon" :alt="tech.name" loading="lazy" @error="tech.icon = null" />
+                    <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                   </span>
-                  <span class="tech-card-name">{{ t.name }}</span>
+                  <span class="tech-card-name">{{ tech.name }}</span>
                 </div>
               </div>
             </div>
 
-            <!-- Sin enlaces a repos por decision del autor (ver _meta en repos-github.json) -->
             <p v-if="!selectedProject.live_url && !selectedProject.repo_url" class="modal-nolinks">
-              Este proyecto no tiene demo pública.
+              {{ t('projects.modalNoLinks') }}
             </p>
             <div v-else class="modal-actions">
               <a v-if="selectedProject.live_url" :href="selectedProject.live_url" target="_blank" rel="noopener" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                Ver Demo
+                {{ t('projects.modalDemo') }}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a>
               <a v-if="selectedProject.repo_url" :href="selectedProject.repo_url" target="_blank" rel="noopener" class="btn btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                Código
+                {{ t('projects.modalCode') }}
               </a>
             </div>
           </div>
@@ -169,80 +193,93 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useProjects } from '../composables/useProjects'
+import { useI18n } from '../composables/useI18n'
 import { getTechIcon } from '../lib/techIcons'
 
 const { projects, loading } = useProjects()
+const { t, localizeProject } = useI18n()
 
-// Descripcion del modal partida en intro + viñetas + cierre. Los textos vienen
-// del export de Django con las viñetas pegadas como " - Item - Item". Si no hay
-// al menos dos, se deja como un parrafo normal.
+const localizedProjects = computed(() => projects.value.map(p => localizeProject(p)))
+
+const activeFilter = ref('all')
+const searchQuery = ref('')
+const selectedProjectId = ref(null)
+const gridRef = ref(null)
+
+const selectedProject = computed({
+  get: () => {
+    if (!selectedProjectId.value) return null
+    return localizedProjects.value.find(p => p.id === selectedProjectId.value) || null
+  },
+  set: (val) => {
+    selectedProjectId.value = val ? val.id : null
+  }
+})
+
 const modalDesc = computed(() => {
   const p = selectedProject.value
-  const texto = String(p?.description || p?.short_description || '').trim()
-  const partes = texto.split(/\s+-\s+/)
-  if (partes.length < 3) return { intro: texto, items: [], cierre: '' }
+  const text = String(p?.description || p?.short_description || '').trim()
+  const parts = text.split(/\s+-\s+/)
+  if (parts.length < 3) return { intro: text, items: [], cierre: '' }
 
-  const intro = partes[0]
-  let items = partes.slice(1)
+  const intro = parts[0]
+  const items = parts.slice(1)
   let cierre = ''
-  // Si el ultimo item lleva un punto y sigue una frase larga, esa frase es el cierre
-  const ultimo = items[items.length - 1]
-  const corte = ultimo.search(/\.\s+[A-ZÁÉÍÓÚ]/)
-  if (corte > 0) {
-    items[items.length - 1] = ultimo.slice(0, corte + 1)
-    cierre = ultimo.slice(corte + 1).trim()
+  const last = items[items.length - 1]
+  const cut = last.search(/\.\s+[A-ZÁÉÍÓÚ]/)
+  if (cut > 0) {
+    items[items.length - 1] = last.slice(0, cut + 1)
+    cierre = last.slice(cut + 1).trim()
   }
   return { intro, items: items.map(s => s.replace(/\.?\s*$/, '')), cierre }
 })
 
-// Tecnologias del modal con su logo. Objetos reactivos para poder quitar el
-// icono si la CDN no lo tiene (@error) y caer al generico.
 const modalTechs = computed(() => {
   const p = selectedProject.value
   if (!p) return []
-  const principales = (p.tech_stack || []).map(name => ({ name, icon: getTechIcon(name), sub: false }))
-  const extras = (p.sub_skills || []).map(name => ({ name, icon: getTechIcon(name), sub: true }))
-  return [...principales, ...extras]
+  const main = (p.tech_stack || []).map(name => ({ name, icon: getTechIcon(name), sub: false }))
+  const extra = (p.sub_skills || []).map(name => ({ name, icon: getTechIcon(name), sub: true }))
+  return [...main, ...extra]
 })
-const activeFilter = ref('all')
-const selectedProject = ref(null)
-const gridRef = ref(null)
 
-const categories = [
-  { label: 'Todos', value: 'all' },
-  { label: 'Web', value: 'web' },
-  { label: 'Apps', value: 'app' },
-  { label: 'Backend', value: 'backend' },
-  { label: 'Sistemas', value: 'sistemas' },
-  { label: 'Universitario', value: 'university' },
-  { label: 'Pasantías', value: 'internship' },
-  { label: 'Laboral', value: 'work' },
-  { label: 'Personal', value: 'personal' },
-  { label: 'Futuros', value: 'future' }
-]
+const categoryOrder = ['all', 'work', 'personal', 'web', 'app', 'backend', 'sistemas', 'internship', 'university', 'future']
 
 const visibleCategories = computed(() => {
-  return categories.filter(cat => {
-    if (cat.value === 'all') return true
-    return projects.value.some(p => p.category === cat.value || p.subcategory === cat.value)
-  })
-})
-
-const filteredProjects = computed(() => {
-  let result = projects.value
-  if (activeFilter.value !== 'all') {
-    result = result.filter(p => p.category === activeFilter.value || p.subcategory === activeFilter.value)
-  }
-  // Featured first
-  return [...result].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+  const labels = t('projects.categories')
+  return categoryOrder
+    .filter(value => {
+      if (value === 'all') return true
+      return localizedProjects.value.some(p => p.category === value || p.subcategory === value)
+    })
+    .map(value => ({ value, label: labels[value] || value }))
 })
 
 function getCategoryLabel(cat) {
-  const found = categories.find(c => c.value === cat)
-  return found ? found.label : cat
+  const labels = t('projects.categories')
+  return labels[cat] || cat
 }
 
-// ── Paginado ──
+const filteredProjects = computed(() => {
+  let result = localizedProjects.value
+  if (activeFilter.value !== 'all') {
+    result = result.filter(p => p.category === activeFilter.value || p.subcategory === activeFilter.value)
+  }
+  const q = searchQuery.value.trim().toLowerCase()
+  if (q) {
+    result = result.filter(p => {
+      const hay = [
+        p.title,
+        p.short_description,
+        p.description,
+        ...(p.tech_stack || []),
+        ...(p.sub_skills || [])
+      ].join(' ').toLowerCase()
+      return hay.includes(q)
+    })
+  }
+  return [...result].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+})
+
 const PAGE = 9
 const visibleCount = ref(PAGE)
 const visibleProjects = computed(() => filteredProjects.value.slice(0, visibleCount.value))
@@ -257,31 +294,34 @@ function showLess() {
   gridRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-// Al cambiar de filtro se vuelve a la primera pagina
-watch(activeFilter, () => { visibleCount.value = PAGE })
+function resetFilters() {
+  activeFilter.value = 'all'
+  searchQuery.value = ''
+}
 
-// ── Portada generada ──
-// Tono por categoria, siempre poco saturado para no romper la paleta gris.
+watch([activeFilter, searchQuery], () => {
+  visibleCount.value = PAGE
+})
+
 const CATEGORY_HUE = {
-  web: 210, app: 160, backend: 265, sistemas: 190, university: 35,
-  internship: 300, work: 20, personal: 230, future: 130
+  web: 222, app: 165, backend: 258, sistemas: 198, university: 36,
+  internship: 292, work: 215, personal: 238, future: 145
 }
 
 function placeholderStyle(project) {
-  const h = CATEGORY_HUE[project.category] ?? 220
+  const h = CATEGORY_HUE[project.category] ?? 222
   return {
-    background: `linear-gradient(135deg, hsl(${h} 26% 21%) 0%, hsl(${h + 25} 30% 12%) 100%)`
+    background: `linear-gradient(135deg, hsl(${h} 32% 18%) 0%, hsl(${h + 24} 38% 11%) 100%)`
   }
 }
 
-// "Cloud de Música" -> "CM", "SHOWROOTS" -> "SH". Se saltan conectores.
-const CONECTORES = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'e', 'con', 'en', 'para', 'a', 'un', 'una', 'por', 'sobre'])
+const CONNECTORS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'e', 'con', 'en', 'para', 'a', 'un', 'una', 'por', 'the', 'of', 'for', 'and', 'with', 'to'])
 
 function monogram(title = '') {
   const words = String(title)
     .replace(/[^\p{L}\p{N} ]/gu, ' ')
     .split(/\s+/)
-    .filter(w => w && !CONECTORES.has(w.toLowerCase()))
+    .filter(w => w && !CONNECTORS.has(w.toLowerCase()))
   if (!words.length) return '<>'
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
   return (words[0][0] + words[1][0]).toUpperCase()
@@ -291,7 +331,6 @@ function openProject(project) {
   selectedProject.value = project
 }
 
-// Bloquea el scroll del fondo mientras el modal está abierto
 watch(selectedProject, (val) => {
   document.body.style.overflow = val ? 'hidden' : ''
 })
@@ -310,25 +349,74 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.projects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 16px 11px 40px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
 .project-filters {
   display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-2xl);
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .filter-btn {
-  padding: 8px 20px;
+  padding: 7px 16px;
   font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--color-text-muted);
-  background: transparent;
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: all var(--duration-normal) var(--ease-out);
+  transition: all var(--duration-fast) var(--ease-out);
 }
 
 .filter-btn:hover {
@@ -340,12 +428,30 @@ onUnmounted(() => {
   color: var(--color-on-accent);
   background: var(--color-accent);
   border-color: var(--color-accent);
-  box-shadow: var(--shadow-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.results-counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  background: var(--color-bg-elevated);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
 }
 
@@ -353,80 +459,26 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   background: var(--color-bg-elevated);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   overflow: hidden;
   cursor: pointer;
-  transition: all var(--duration-normal) var(--ease-out);
   position: relative;
-  /* --rx / --ry los pone la directiva v-tilt; --ty lo pone el hover */
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0));
-  transform-style: preserve-3d;
+  transition: transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .project-card:hover {
-  --ty: -6px;
-  border-color: var(--color-accent-subtle);
+  transform: translateY(-5px);
+  border-color: var(--color-border-accent);
   box-shadow: var(--shadow-card-hover);
-}
-
-/* Destacado: el anillo del borde gira con un degradado de acento */
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.project-card.is-featured::after {
-  opacity: 1;
-  box-shadow: none;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 0%,
-    var(--color-accent) 12%,
-    transparent 28%,
-    transparent 60%,
-    var(--color-warning) 74%,
-    transparent 88%
-  );
-  /* Solo queda el anillo de 1px: se recorta el interior */
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: girar-borde 5s linear infinite;
-}
-
-@keyframes girar-borde {
-  to { --angle: 360deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card.is-featured::after { animation: none; }
-}
-
-.project-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  box-shadow: inset 0 0 0 1px var(--color-border-accent);
-  opacity: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  transition: opacity var(--duration-normal) var(--ease-out);
-}
-
-.project-card:hover::after {
-  opacity: 1;
 }
 
 .project-thumbnail {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--color-bg-surface);
 }
@@ -440,7 +492,7 @@ onUnmounted(() => {
 }
 
 .project-card:hover .project-image {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .project-image-placeholder {
@@ -452,60 +504,29 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  /* El degradado de fondo llega inline, por categoria */
-}
-
-/* Brillo suave en una esquina para que no sea un rectangulo plano */
-.project-image-placeholder::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.09), transparent 55%);
 }
 
 .placeholder-monogram {
-  position: relative;
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-style: normal;
+  font-size: 2.6rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: rgba(226, 232, 240, 0.9);
-  transition: transform var(--duration-slow) var(--ease-out);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(248, 250, 252, 0.92);
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
 .project-card:hover .placeholder-monogram {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 .placeholder-tech {
-  position: relative;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.projects-more {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-2xl);
-}
-
-.more-count {
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-subtle);
-  font-size: var(--text-xs);
-}
-
-.projects-count {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-faint);
+  color: rgba(203, 213, 225, 0.78);
 }
 
 .project-overlay {
@@ -523,40 +544,35 @@ onUnmounted(() => {
   opacity: 1;
 }
 
-.overlay-text {
-  color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  padding: 8px 20px;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
+.overlay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  color: #111318;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 
 .project-featured-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 5;
-  /* Mas discreta: con la mitad de las tarjetas destacadas, el borde con
-     resplandor competia con el contenido */
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--color-warning);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  backdrop-filter: blur(6px);
+  top: 10px;
+  right: 10px;
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  background: rgba(217, 119, 6, 0.9);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .project-info {
-  padding: var(--space-xl);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .project-badges {
@@ -567,24 +583,25 @@ onUnmounted(() => {
 }
 
 .project-category-badge {
-  display: inline-block;
   padding: 2px 10px;
   background: var(--color-accent-subtle);
   color: var(--color-accent);
-  font-size: var(--text-xs);
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   border-radius: var(--radius-full);
 }
 
 .project-category-badge.sub-badge {
   background: var(--color-chip);
   color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
 }
 
 .project-title {
   font-size: var(--text-lg);
-  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 8px;
 }
 
 .project-desc {
@@ -598,45 +615,56 @@ onUnmounted(() => {
 }
 
 .project-tech {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.tech-tag.sub-tech {
-  border-style: dashed;
-  opacity: 0.75;
+.more-tech {
+  color: var(--color-accent);
 }
 
-/* ── Modal de proyecto ── */
-.project-modal {
-  max-width: 780px;
+.projects-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xl);
 }
 
-.modal-heading {
-  min-width: 0;
+.more-count {
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
 }
 
+.projects-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+/* Modal */
 .modal-heading h3 {
   margin-top: var(--space-sm);
   font-size: var(--text-2xl);
-  line-height: var(--leading-tight);
+  font-weight: 800;
 }
 
 .modal-featured {
-  display: inline-flex;
-  align-items: center;
   padding: 2px 10px;
   border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   color: var(--color-warning);
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(217, 119, 6, 0.12);
 }
 
 .modal-cover {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -648,22 +676,12 @@ onUnmounted(() => {
   overflow: hidden;
   margin-bottom: var(--space-xl);
   border: 1px solid var(--color-border);
-  background: var(--color-bg-surface);
-}
-
-.modal-cover::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.09), transparent 55%);
 }
 
 .modal-cover-img {
-  position: relative;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
 .modal-description {
@@ -671,14 +689,8 @@ onUnmounted(() => {
   line-height: var(--leading-relaxed);
 }
 
-.modal-description p + ul,
-.modal-description ul + p {
-  margin-top: var(--space-md);
-}
-
 .modal-desc-list {
-  list-style: none;
-  padding: 0;
+  margin-top: var(--space-sm);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -686,15 +698,15 @@ onUnmounted(() => {
 
 .modal-desc-list li {
   position: relative;
-  padding-left: 1.4em;
+  padding-left: 1.2em;
   color: var(--color-text-secondary);
 }
 
 .modal-desc-list li::before {
   content: '';
   position: absolute;
-  left: 0.35em;
-  top: 0.62em;
+  left: 0;
+  top: 0.65em;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -704,10 +716,11 @@ onUnmounted(() => {
 .modal-tech-title {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  font-size: var(--text-sm);
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.08em;
   color: var(--color-text-muted);
   margin-bottom: var(--space-md);
 }
@@ -717,17 +730,12 @@ onUnmounted(() => {
   border-radius: var(--radius-full);
   background: var(--color-accent-subtle);
   color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
 }
 
-/* Cada tecnologia es una ficha con el logo sobre una baldosa blanca:
-   asi los logos de marca (Django verde oscuro, GitHub negro) se ven en
-   los dos temas. */
 .modal-tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 8px;
   margin-bottom: var(--space-xl);
 }
 
@@ -735,21 +743,12 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: var(--space-md) var(--space-sm);
+  gap: 6px;
+  padding: 12px 8px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   text-align: center;
-  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
-  animation: fadeInUp 0.4s var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-}
-
-.tech-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-  box-shadow: 0 6px 16px var(--color-accent-glow);
 }
 
 .tech-card.is-sub {
@@ -757,29 +756,27 @@ onUnmounted(() => {
 }
 
 .tech-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
   color: var(--color-text-faint);
 }
 
 .tech-card-icon img {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 
 .tech-card-name {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
+  font-size: 0.7rem;
   color: var(--color-text-secondary);
-  overflow-wrap: anywhere;
 }
 
 .modal-nolinks {
@@ -790,47 +787,32 @@ onUnmounted(() => {
 
 .modal-actions {
   display: flex;
-  gap: var(--space-md);
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-/* Skeleton */
 .sk-card {
   pointer-events: none;
 }
 
 .sk-thumb {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: 0;
 }
 
-/* Transition */
-.project-card-enter-active,
-.project-card-leave-active {
-  transition: all 0.4s var(--ease-out);
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* Entrada escalonada: cada tarjeta espera 60ms mas que la anterior (--i) */
-.project-card-enter-active {
-  transition-delay: calc(var(--i, 0) * 60ms);
-}
-
-.project-card-enter-from,
-.project-card-leave-to {
-  opacity: 0;
-  transform: scale(0.95) translateY(12px);
-}
-
-.project-card-move {
-  transition: transform 0.4s var(--ease-out);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
 
-  .modal-actions {
-    flex-direction: column;
+  .search-box {
+    max-width: 100%;
   }
 }
 </style>
