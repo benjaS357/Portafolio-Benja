@@ -20,7 +20,7 @@
             <div class="about-image-border"></div>
           </div>
           <div class="about-exp-badge float">
-            <span class="exp-number"><CountUp :value="aboutData.years_exp || '1+'" /></span>
+            <span class="exp-number"><CountUp :value="aboutData.years_exp || '3+'" /></span>
             <span class="exp-label">Año(s) de<br>experiencia</span>
           </div>
         </div>
