@@ -262,6 +262,40 @@ async function copyEmail() {
 @media (max-width: 860px) {
   .contact-layout {
     grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .socials-block {
+    margin-top: var(--space-sm);
+  }
+
+  .social-pill {
+    padding: 8px 14px;
+    font-size: var(--text-xs);
+  }
+
+  .contact-card {
+    padding: var(--space-md);
+    gap: 12px;
+    border-radius: var(--radius-lg);
+    flex-wrap: wrap;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .card-value {
+    font-size: var(--text-sm);
+  }
+
+  .copy-btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 14px;
   }
 }
 </style>

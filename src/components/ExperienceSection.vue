@@ -291,10 +291,16 @@ onMounted(() => {
     padding: var(--space-lg);
   }
 
+  .exp-row > * {
+    min-width: 0;
+  }
+
   .exp-aside {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     border-right: none;
     border-bottom: 1px solid var(--color-border);
     padding-right: 0;
@@ -304,6 +310,43 @@ onMounted(() => {
   .exp-meta {
     align-items: flex-end;
     text-align: right;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .exp-list {
+    gap: var(--space-md);
+  }
+
+  .exp-row {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .exp-index {
+    font-size: 1.4rem;
+  }
+
+  .exp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .exp-title {
+    font-size: var(--text-xl);
+  }
+
+  .exp-tasks {
+    gap: 8px;
+    margin-bottom: var(--space-md);
+  }
+
+  .exp-techs {
+    gap: 6px;
+    padding-top: var(--space-sm);
   }
 }
 </style>

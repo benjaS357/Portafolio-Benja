@@ -69,4 +69,13 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   opacity: 0;
   transform: translateY(12px) scale(0.9);
 }
+
+@media (max-width: 640px) {
+  .back-to-top {
+    bottom: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
 </style>

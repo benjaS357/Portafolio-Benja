@@ -13,6 +13,7 @@ html {
   scroll-padding-top: calc(var(--navbar-height) + var(--space-lg));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -27,7 +28,7 @@ body {
     radial-gradient(ellipse 60% 45% at 90% 100%, var(--bg-glow-2) 0%, transparent 65%);
   background-attachment: fixed;
   transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -187,8 +188,16 @@ ul, ol {
 }
 
 @media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
   .section {
-    padding: var(--space-3xl) 0;
+    padding: var(--space-2xl) 0;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-xl);
   }
 
   .container {
@@ -197,5 +206,23 @@ ul, ol {
 
   .section-subtitle {
     font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 2.5rem 0;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subtitle {
+    font-size: var(--text-sm);
   }
 }

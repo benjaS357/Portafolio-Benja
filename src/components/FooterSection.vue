@@ -183,10 +183,28 @@ const year = new Date().getFullYear()
 }
 
 @media (max-width: 768px) {
+  .footer {
+    padding: var(--space-xl) 0 calc(var(--space-xl) + 64px);
+  }
+
   .footer-top,
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-top {
+    gap: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  .footer-links {
+    gap: 12px 18px;
+  }
+
+  .footer-right {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 </style>

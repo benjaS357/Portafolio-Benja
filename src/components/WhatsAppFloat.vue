@@ -74,4 +74,20 @@ const expanded = ref(false)
   max-width: 120px;
   margin-left: 10px;
 }
+
+@media (max-width: 640px) {
+  .wa-float {
+    bottom: 16px;
+    left: 16px;
+    height: 46px;
+    padding: 0 11px;
+  }
+}
+
+@media (hover: none) {
+  .wa-float.expanded .wa-label {
+    max-width: 0;
+    margin-left: 0;
+  }
+}
 </style>

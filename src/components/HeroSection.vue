@@ -220,6 +220,12 @@ onUnmounted(() => {
   align-items: center;
 }
 
+.hero-main,
+.hero-visual {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .hero-top-row {
   display: flex;
   align-items: center;
@@ -503,26 +509,130 @@ onUnmounted(() => {
 @media (max-width: 960px) {
   .hero {
     min-height: auto;
-    padding-top: calc(var(--navbar-height) + var(--space-xl));
+    padding: calc(var(--navbar-height) + var(--space-lg)) 0 var(--space-2xl);
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-2xl);
+    gap: var(--space-xl);
   }
 }
 
 @media (max-width: 600px) {
+  .hero {
+    padding: calc(var(--navbar-height) + var(--space-md)) 0 var(--space-xl);
+  }
+
+  .hero-top-row {
+    gap: 8px;
+    margin-bottom: var(--space-md);
+  }
+
+  .status-pill {
+    padding: 5px 11px;
+    font-size: 0.7rem;
+  }
+
+  .eyebrow-tag {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.08;
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-role {
+    max-width: 100%;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    margin-bottom: var(--space-md);
+    min-height: 36px;
+    flex-wrap: wrap;
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-lg);
+  }
+
   .hero-ctas {
     flex-direction: column;
+    gap: 10px;
+    margin-bottom: var(--space-xl);
   }
 
   .hero-ctas .btn {
     width: 100%;
   }
 
+  .hero-meta-bar {
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+  }
+
   .meta-divider {
     display: none;
+  }
+
+  .studio-card {
+    padding: var(--space-md);
+    border-radius: var(--radius-xl);
+  }
+
+  .studio-card-header {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: var(--space-md);
+  }
+
+  .window-title {
+    font-size: 0.7rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .studio-identity {
+    gap: 12px;
+    margin-bottom: var(--space-md);
+  }
+
+  .identity-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+  }
+
+  .identity-name {
+    font-size: var(--text-base);
+  }
+
+  .code-preview {
+    padding: 12px;
+    font-size: 0.7rem;
+    line-height: 1.55;
+    margin-bottom: var(--space-md);
+    max-width: 100%;
+  }
+
+  .studio-metrics {
+    gap: 6px;
+  }
+
+  .metric-tile {
+    padding: 10px 6px;
+  }
+
+  .metric-num {
+    font-size: var(--text-lg);
+  }
+
+  .metric-label {
+    font-size: 0.62rem;
   }
 }
 </style>

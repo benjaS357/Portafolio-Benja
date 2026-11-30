@@ -322,3 +322,36 @@ textarea.input {
 .sk-circle {
   border-radius: var(--radius-full);
 }
+
+@media (max-width: 640px) {
+  .btn {
+    padding: 11px 18px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal {
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    max-height: 90dvh;
+  }
+
+  .modal-header {
+    margin-bottom: var(--space-md);
+  }
+
+  .tech-tag {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+}
