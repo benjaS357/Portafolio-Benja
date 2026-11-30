@@ -1,26 +1,27 @@
 <template>
   <section id="flyers" class="section flyers-section">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Diseño Publicitario</h2>
-        <p class="section-subtitle">Flyers y material gráfico que he diseñado para promocionar productos y servicios</p>
+      <div class="section-header" v-reveal>
+        <span class="section-eyebrow">{{ t('flyers.eyebrow') }}</span>
+        <h2 class="section-title">
+          {{ t('flyers.title') }} <span class="serif-italic">{{ t('flyers.titleAccent') }}</span>
+        </h2>
+        <p class="section-subtitle">{{ t('flyers.subtitle') }}</p>
       </div>
 
       <div v-if="loading" class="flyers-grid" aria-busy="true">
         <div v-for="n in 5" :key="'sk-' + n" class="sk-flyer">
           <div class="skeleton sk-flyer-img"></div>
           <div class="skeleton sk-line w-60"></div>
-          <div class="skeleton sk-line w-40"></div>
         </div>
       </div>
 
       <div v-else class="flyers-grid">
-        <div
+        <article
           v-for="(flyer, index) in flyers"
           :key="flyer.id"
           class="flyer-card"
-          :class="{ 'visible': visibleCards.includes(index) }"
-          :style="{ '--delay': index * 0.1 + 's' }"
+          v-reveal="index * 70"
           @click="openLightbox(index)"
         >
           <div class="flyer-image-wrapper">
@@ -29,64 +30,52 @@
               :src="flyer.src"
               :alt="flyer.title"
               class="flyer-image"
-              :class="{ 'loaded': loadedImages[index] }"
+              :class="{ loaded: loadedImages[index] }"
               loading="lazy"
               decoding="async"
               @load="onImageLoad(index)"
             />
             <div class="flyer-overlay">
-              <div class="flyer-zoom-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                  <line x1="11" y1="8" x2="11" y2="14"/>
-                  <line x1="8" y1="11" x2="14" y2="11"/>
-                </svg>
-              </div>
+              <span class="flyer-zoom-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                {{ t('flyers.zoomHint') }}
+              </span>
             </div>
           </div>
           <div class="flyer-info">
             <h3 class="flyer-title">{{ flyer.title }}</h3>
-            <span class="flyer-tag">{{ flyer.tag }}</span>
+            <span v-if="flyer.tag" class="flyer-tag">{{ flyer.tag }}</span>
           </div>
-        </div>
+        </article>
       </div>
     </div>
 
     <!-- Lightbox Modal -->
     <Transition name="lightbox">
-      <div v-if="lightboxOpen" class="lightbox-overlay" @click.self="closeLightbox">
-        <button class="lightbox-close" @click="closeLightbox">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+      <div v-if="lightboxOpen && flyers[activeIndex]" class="lightbox-overlay" @click.self="closeLightbox">
+        <button type="button" class="lightbox-close" @click="closeLightbox" aria-label="Close">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
 
-        <button class="lightbox-nav lightbox-prev" @click.stop="prevFlyer" v-if="flyers.length > 1">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
+        <button type="button" class="lightbox-nav lightbox-prev" @click.stop="prevFlyer" v-if="flyers.length > 1" aria-label="Previous">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
         <div class="lightbox-content">
-          <Transition :name="slideDirection" mode="out-in">
-            <img
-              :key="activeIndex"
-              :src="flyers[activeIndex].src"
-              :alt="flyers[activeIndex].title"
-              class="lightbox-image"
-            />
-          </Transition>
+          <img
+            :key="activeIndex"
+            :src="flyers[activeIndex].src"
+            :alt="flyers[activeIndex].title"
+            class="lightbox-image"
+          />
           <div class="lightbox-caption">
             <h3>{{ flyers[activeIndex].title }}</h3>
             <span>{{ activeIndex + 1 }} / {{ flyers.length }}</span>
           </div>
         </div>
 
-        <button class="lightbox-nav lightbox-next" @click.stop="nextFlyer" v-if="flyers.length > 1">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
+        <button type="button" class="lightbox-nav lightbox-next" @click.stop="nextFlyer" v-if="flyers.length > 1" aria-label="Next">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     </Transition>
@@ -94,76 +83,27 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useFlyers } from '../composables/useFlyers'
+import { useI18n } from '../composables/useI18n'
 
 const { flyers: rawFlyers, loading } = useFlyers()
+const { t, localizeFlyer } = useI18n()
 
-// Map to use image_url as src for template compatibility
 const flyers = computed(() =>
-  rawFlyers.value.map(f => ({ ...f, src: f.image_url || f.src }))
+  rawFlyers.value.map((f, i) => {
+    const loc = localizeFlyer(f, i)
+    return { ...loc, src: loc.image_url || loc.src }
+  })
 )
 
-const visibleCards = ref([])
 const loadedImages = ref({})
 const lightboxOpen = ref(false)
 const activeIndex = ref(0)
-const slideDirection = ref('slide-right')
 
 function onImageLoad(index) {
   loadedImages.value[index] = true
 }
-
-// Intersection observer for scroll reveal
-let observer = null
-
-function setupObserver() {
-  if (!observer) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index)
-            if (!isNaN(index) && !visibleCards.value.includes(index)) {
-              visibleCards.value.push(index)
-            }
-          }
-        })
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-    )
-  }
-}
-
-// Watch for flyers data changes and re-observe cards
-watch(flyers, async () => {
-  await nextTick()
-  setupObserver()
-  observer.disconnect()
-  const cards = document.querySelectorAll('.flyer-card')
-  cards.forEach((card, i) => {
-    card.dataset.index = i
-    observer.observe(card)
-  })
-}, { immediate: false })
-
-onMounted(() => {
-  setupObserver()
-  // Also try to observe existing cards (for SSR or instant data)
-  nextTick(() => {
-    const cards = document.querySelectorAll('.flyer-card')
-    cards.forEach((card, i) => {
-      card.dataset.index = i
-      observer.observe(card)
-    })
-  })
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  if (observer) observer.disconnect()
-  window.removeEventListener('keydown', handleKeydown)
-})
 
 function handleKeydown(e) {
   if (!lightboxOpen.value) return
@@ -184,44 +124,29 @@ function closeLightbox() {
 }
 
 function prevFlyer() {
-  slideDirection.value = 'slide-left'
   activeIndex.value = (activeIndex.value - 1 + flyers.value.length) % flyers.value.length
 }
 
 function nextFlyer() {
-  slideDirection.value = 'slide-right'
   activeIndex.value = (activeIndex.value + 1) % flyers.value.length
 }
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
+})
 </script>
 
 <style scoped>
-.flyers-section {
-  position: relative;
-  overflow: hidden;
-}
-
-.flyers-section::before {
-  content: '';
-  position: absolute;
-  top: -200px;
-  right: -200px;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, var(--color-accent-subtle) 0%, transparent 70%);
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-/* ---- Grid ---- */
 .flyers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
 }
 
-/* Skeleton de carga */
 .sk-flyer {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
@@ -238,38 +163,23 @@ function nextFlyer() {
   margin-left: var(--space-md);
 }
 
-/* ---- Card ---- */
 .flyer-card {
-  position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   cursor: pointer;
-  transition: all var(--duration-normal) var(--ease-out);
-
-  /* Scroll reveal initial state */
-  opacity: 0;
-  transform: translateY(40px) scale(0.95);
-}
-
-.flyer-card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.6s var(--ease-out) var(--delay),
-              transform 0.6s var(--ease-out) var(--delay),
+  transition: transform var(--duration-normal) var(--ease-out),
               border-color var(--duration-normal) var(--ease-out),
               box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .flyer-card:hover {
-  border-color: var(--color-accent-subtle);
-  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5),
-              0 0 20px var(--color-accent-subtle);
-  transform: translateY(-6px) scale(1);
+  transform: translateY(-5px);
+  border-color: var(--color-border-accent);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* ---- Image ---- */
 .flyer-image-wrapper {
   position: relative;
   width: 100%;
@@ -278,24 +188,10 @@ function nextFlyer() {
   background: var(--color-bg-surface);
 }
 
-/* Skeleton shimmer */
 .flyer-skeleton {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    var(--color-bg-surface) 30%,
-    rgba(255, 255, 255, 0.04) 50%,
-    var(--color-bg-surface) 70%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.8s ease-in-out infinite;
-  z-index: 1;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  background: var(--color-bg-surface);
 }
 
 .flyer-image {
@@ -303,9 +199,8 @@ function nextFlyer() {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform var(--duration-slow) var(--ease-out),
-              opacity 0.5s ease;
   opacity: 0;
+  transition: transform var(--duration-slow) var(--ease-out), opacity 0.4s ease;
 }
 
 .flyer-image.loaded {
@@ -313,21 +208,17 @@ function nextFlyer() {
 }
 
 .flyer-card:hover .flyer-image {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
-/* ---- Overlay ---- */
 .flyer-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    var(--color-overlay) 100%
-  );
+  background: linear-gradient(180deg, transparent 45%, var(--color-overlay) 100%);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: var(--space-md);
   opacity: 0;
   transition: opacity var(--duration-normal) var(--ease-out);
 }
@@ -336,63 +227,50 @@ function nextFlyer() {
   opacity: 1;
 }
 
-.flyer-zoom-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--color-accent-subtle);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--color-accent);
-  display: flex;
+.flyer-zoom-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--color-accent);
-  transition: transform 0.3s var(--ease-out), background 0.3s;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  color: #111318;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 
-.flyer-card:hover .flyer-zoom-icon {
-  transform: scale(1.1);
-  background: var(--color-accent-glow);
-}
-
-/* ---- Info ---- */
 .flyer-info {
-  padding: var(--space-lg) var(--space-xl);
+  padding: 14px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-sm);
+  flex-direction: column;
+  gap: 6px;
 }
 
 .flyer-title {
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--color-text);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .flyer-tag {
-  flex-shrink: 0;
-  padding: 4px 12px;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
   background: var(--color-accent-subtle);
   color: var(--color-accent);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
 }
 
-/* ============================================
-   LIGHTBOX
-   ============================================ */
+/* Lightbox */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(2, 6, 23, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(6, 8, 13, 0.94);
+  backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -404,44 +282,29 @@ function nextFlyer() {
   position: absolute;
   top: 20px;
   right: 20px;
-  z-index: 10;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
-}
-
-.lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: rotate(90deg);
 }
 
 .lightbox-nav {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
-}
-
-.lightbox-nav:hover {
-  background: var(--color-accent-subtle);
-  border-color: var(--color-accent);
-  color: var(--color-accent);
 }
 
 .lightbox-content {
@@ -457,7 +320,6 @@ function nextFlyer() {
   max-height: 75vh;
   object-fit: contain;
   border-radius: var(--radius-lg);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
 }
 
 .lightbox-caption {
@@ -465,93 +327,44 @@ function nextFlyer() {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-top: var(--space-lg);
-  padding: 0 var(--space-sm);
+  margin-top: var(--space-md);
+  color: #FFFFFF;
 }
 
 .lightbox-caption h3 {
+  color: #FFFFFF;
   font-size: var(--text-lg);
-  font-weight: 600;
-  color: var(--color-text);
 }
 
 .lightbox-caption span {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
   font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: #94A3B8;
 }
 
-/* ---- Lightbox Transition ---- */
 .lightbox-enter-active,
 .lightbox-leave-active {
-  transition: all 0.35s var(--ease-out);
+  transition: opacity 0.25s ease;
 }
 
 .lightbox-enter-from,
 .lightbox-leave-to {
   opacity: 0;
-  backdrop-filter: blur(0px);
 }
 
-/* ---- Slide Transitions ---- */
-.slide-right-enter-active,
-.slide-right-leave-active,
-.slide-left-enter-active,
-.slide-left-leave-active {
-  transition: all 0.3s var(--ease-out);
+@media (max-width: 1080px) {
+  .flyers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.slide-right-enter-from {
-  opacity: 0;
-  transform: translateX(40px);
-}
-
-.slide-right-leave-to {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
-.slide-left-enter-from {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
-.slide-left-leave-to {
-  opacity: 0;
-  transform: translateX(40px);
-}
-
-/* ---- Responsive ---- */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .flyers-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
-  }
-
-  .flyer-info {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-md);
-  }
-
-  .flyer-title {
-    font-size: var(--text-sm);
   }
 
   .lightbox-nav {
     display: none;
-  }
-
-  .lightbox-content {
-    max-width: 95vw;
-  }
-}
-
-@media (max-width: 480px) {
-  .flyers-grid {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    margin: 0 auto;
   }
 }
 </style>

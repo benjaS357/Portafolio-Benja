@@ -1,79 +1,60 @@
 <template>
   <section id="experience" class="section experience">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Experiencia</h2>
-        <p class="section-subtitle">Mi trayectoria profesional</p>
+      <div class="section-header" v-reveal>
+        <span class="section-eyebrow">{{ t('experience.eyebrow') }}</span>
+        <h2 class="section-title">
+          {{ t('experience.title') }} <span class="serif-italic">{{ t('experience.titleAccent') }}</span>
+        </h2>
+        <p class="section-subtitle">{{ t('experience.subtitle') }}</p>
       </div>
 
-      <div v-if="loading" class="timeline" aria-busy="true">
-        <div v-for="n in 2" :key="'sk-' + n" class="timeline-item">
-          <div class="timeline-marker">
-            <div class="marker-dot"></div>
-            <div class="marker-line" v-if="n < 2"></div>
-          </div>
-          <div class="timeline-card sk-card">
-            <div class="skeleton sk-line w-40"></div>
-            <div class="skeleton sk-line w-60"></div>
-            <div class="skeleton sk-line w-full"></div>
-            <div class="skeleton sk-line w-80"></div>
-          </div>
+      <div v-if="loading" class="exp-list" aria-busy="true">
+        <div v-for="n in 3" :key="'sk-' + n" class="exp-row sk-card">
+          <div class="skeleton sk-line w-40"></div>
+          <div class="skeleton sk-line w-80"></div>
+          <div class="skeleton sk-line w-full"></div>
         </div>
       </div>
 
-      <div v-else class="timeline">
-        <div
-          v-for="(job, i) in experiences"
-          :key="i"
-          class="timeline-item reveal"
-          :ref="el => { if (el) itemRefs[i] = el }"
+      <div v-else class="exp-list">
+        <article
+          v-for="(job, i) in localizedExperiences"
+          :key="job.id || i"
+          class="exp-row"
+          :class="{ 'is-current': job.is_current }"
+          v-reveal="i * 90"
+          v-spotlight
         >
-          <div class="timeline-marker">
-            <div class="marker-dot"></div>
-            <div class="marker-line" v-if="i < experiences.length - 1"></div>
+          <div class="exp-aside">
+            <span class="exp-index">0{{ i + 1 }}</span>
+            <div class="exp-meta">
+              <span class="exp-period">{{ job.period }}</span>
+              <span v-if="job.is_current" class="current-badge">
+                <span class="dot"></span>
+                {{ t('experience.current') }}
+              </span>
+              <span class="exp-location">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                {{ job.location }}
+              </span>
+            </div>
           </div>
 
-          <div class="timeline-card">
-            <div class="card-header">
-              <div class="card-titles">
-                <h3 class="job-title">{{ job.title }}</h3>
-                <span class="job-company">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
-                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
-                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
-                    <path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
-                  </svg>
-                  {{ job.company }}
-                </span>
-              </div>
-              <div class="card-meta">
-                <span class="job-badge" :class="{ 'badge-active': job.is_current }">
-                  {{ job.is_current ? 'Actual' : job.period }}
-                </span>
-                <span class="job-location">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                  {{ job.location }}
-                </span>
-                <!-- Para los cargos pasados el chip ya muestra el periodo: no se repite -->
-                <span v-if="job.is_current" class="job-period-text">{{ job.period }}</span>
-              </div>
+          <div class="exp-body">
+            <div class="exp-header">
+              <h3 class="exp-title">{{ job.title }}</h3>
+              <span class="exp-company">{{ job.company }}</span>
             </div>
 
-            <ul class="job-tasks">
+            <ul class="exp-tasks">
               <li v-for="(task, j) in job.tasks" :key="j">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 11 12 14 22 4"/>
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                </svg>
+                <span class="task-bullet" aria-hidden="true"></span>
                 <span>{{ cleanTask(task) }}</span>
               </li>
             </ul>
 
-            <div class="job-techs" v-if="job.techs && job.techs.length">
+            <div class="exp-techs" v-if="job.techs && job.techs.length">
               <span v-for="(tech, k) in job.techs" :key="k" class="tech-tag">
                 <img
                   v-if="getTechIcon(tech)"
@@ -86,41 +67,49 @@
               </span>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, watch } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { supabase } from '../lib/supabase'
 import { localExperiences } from '../lib/localData'
 import { loadWithFallback } from '../lib/dataSource'
-// Logos con color de marca (modulo compartido). Antes cada seccion tenia su
-// mapa con logos forzados a blanco y en el tema claro desaparecian.
 import { getTechIcon } from '../lib/techIcons'
+import { useI18n } from '../composables/useI18n'
 
+const { t, localizeExperience } = useI18n()
 
-// Las tareas vienen con su propia vinieta ("• Desarrollo...") y la lista ya
-// pone un icono delante: se quita para no ver dos marcas seguidas.
 function cleanTask(task = '') {
   return String(task).replace(/^[\s•·\-–—*]+/, '')
 }
 
-// Fallback data
 const fallbackExperiences = [
   {
-    title: 'Desarrollador', company: 'Damasco', location: 'Caracas, Venezuela',
-    period: 'Ene 2026 — Actualidad', is_current: true,
-    tasks: ['Automatización de flujos de trabajo', 'Integración de API de SAP', 'Automatizaciones con n8n'],
-    techs: ['Python', 'SAP', 'n8n']
+    id: 5,
+    title: 'Desarrollador',
+    company: 'Damasco',
+    location: 'Caracas, Venezuela',
+    period: 'Ene 2026 — Actualidad',
+    is_current: true,
+    tasks: [
+      'Automatización de flujos de trabajo y procesos internos.',
+      'Integración de API de SAP Business One con software a medida.',
+      'Diseño e implementación de automatizaciones complejas con n8n.'
+    ],
+    techs: ['Python', 'Django', 'SAP', 'n8n']
   }
 ]
 
-const experiences = ref([])
-const itemRefs = ref([])
+const rawExperiences = ref([])
 const loading = ref(true)
+
+const localizedExperiences = computed(() =>
+  rawExperiences.value.map(job => localizeExperience(job))
+)
 
 async function loadExperiences() {
   const res = await loadWithFallback({
@@ -131,297 +120,190 @@ async function loadExperiences() {
       return local.length ? local : fallbackExperiences
     },
     onError: fallbackExperiences,
-    // Pinta lo local al instante; si Supabase contesta, lo reemplaza
-    onEarly: valor => { experiences.value = valor; loading.value = false }
+    onEarly: valor => { rawExperiences.value = valor; loading.value = false }
   })
 
-  experiences.value = res.value || fallbackExperiences
+  rawExperiences.value = res.value || fallbackExperiences
   loading.value = false
 }
 
-// El observador no puede esperar a que termine la carga: con Supabase caido
-// la promesa tarda hasta 1 minuto y los items quedan invisibles (opacity: 0).
-let observer = null
-
-function observarItems() {
-  if (!observer) {
-    observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible')
-        }
-      })
-    }, { threshold: 0.1 })
-  }
-  itemRefs.value.forEach(el => {
-    if (el) observer.observe(el)
-  })
-}
-
-onMounted(async () => {
+onMounted(() => {
   loadExperiences()
-  await nextTick()
-  observarItems()
-})
-
-// Lo local pinta al instante y si Supabase responde lo reemplaza: en ambos
-// casos los items nuevos tambien hay que observarlos
-watch(experiences, async () => {
-  await nextTick()
-  observarItems()
 })
 </script>
 
 <style scoped>
-.timeline {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.timeline-item {
-  display: flex;
-  gap: var(--space-xl);
-  padding-bottom: var(--space-2xl);
-}
-
-.timeline-marker {
+.exp-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  width: 20px;
+  gap: var(--space-lg);
 }
 
-.marker-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  border: 4px solid var(--color-bg-deep);
-  box-shadow: 0 0 0 2px var(--color-border-strong), 0 0 12px var(--color-accent-glow);
-  position: relative;
-  z-index: 2;
-  transition: all var(--duration-normal) var(--ease-out);
-}
-
-.timeline-item:hover .marker-dot {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 2px var(--color-accent), 0 0 15px var(--color-accent);
-}
-
-.timeline-item:first-child .marker-dot {
-  width: 18px;
-  height: 18px;
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 4px var(--color-accent-subtle), var(--shadow-accent); }
-  50% { box-shadow: 0 0 0 8px var(--color-accent-subtle), 0 0 20px var(--color-accent-glow); }
-}
-
-.marker-line {
-  width: 2px;
-  flex: 1;
-  background: linear-gradient(to bottom, var(--color-accent), var(--color-border));
-  margin-top: 8px;
-  border-radius: 1px;
-}
-
-.timeline-card {
-  flex: 1;
+.exp-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-2xl);
+  padding: var(--space-xl);
   background: var(--color-bg-elevated);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: var(--space-xl);
-  transition: all var(--duration-normal) var(--ease-out);
   position: relative;
   overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.timeline-card:hover {
-  border-color: var(--color-accent-subtle);
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5), 0 0 15px var(--color-accent-subtle);
-  transform: translateY(-4px);
+.exp-row:hover {
+  border-color: var(--color-border-accent);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
 }
 
-.timeline-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  box-shadow: inset 0 0 0 1px var(--color-border-accent);
-  opacity: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  transition: opacity var(--duration-normal) var(--ease-out);
+.exp-row.is-current {
+  border-color: var(--color-border-accent);
 }
 
-.timeline-item:hover .timeline-card::after {
-  opacity: 1;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-.card-titles {
+.exp-aside {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-md);
+  border-right: 1px solid var(--color-border);
+  padding-right: var(--space-lg);
 }
 
-.job-title {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
+.exp-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 1.75rem;
   font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.9;
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.job-company {
+.current-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--text-base);
-  color: var(--color-accent);
-  font-weight: 500;
-}
-
-.card-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-xs);
-  flex-shrink: 0;
-}
-
-.job-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  font-size: var(--text-xs);
-  font-weight: 600;
+  align-self: flex-start;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: var(--color-chip);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-  white-space: nowrap;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
-.job-badge.badge-active {
-  background: var(--color-accent-subtle);
-  color: var(--color-accent);
-  border-color: var(--color-border-accent);
-  animation: pulse-badge 3s ease-in-out infinite;
+.current-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
 }
 
-@keyframes pulse-badge {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-.job-location {
+.exp-location {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
 
-.job-period-text {
-  font-size: var(--text-xs);
-  /* Es información real, no decoración: necesita contraste de lectura */
-  color: var(--color-text-muted);
+.exp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.exp-title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.exp-company {
   font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
-.job-tasks {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--space-lg) 0;
+.exp-tasks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 10px;
+  margin-bottom: var(--space-lg);
 }
 
-.job-tasks li {
+.exp-tasks li {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-sm);
+  gap: 10px;
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
 }
 
-.job-tasks li svg {
+.task-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
   flex-shrink: 0;
-  color: var(--color-accent);
-  margin-top: 3px;
+  margin-top: 9px;
 }
 
-.job-techs {
+.exp-techs {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: 8px;
   padding-top: var(--space-md);
   border-top: 1px solid var(--color-border);
 }
 
-/* ── Reveal animation ── */
-.timeline-item.reveal {
-  opacity: 0;
-  transform: translateX(-30px);
-  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+.sk-card {
+  display: block;
 }
 
-.timeline-item.reveal.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.timeline-item:nth-child(2).reveal {
-  transition-delay: 0.15s;
-}
-
-.timeline-item:nth-child(3).reveal {
-  transition-delay: 0.3s;
-}
-
-@media (max-width: 768px) {
-  .timeline-item {
+@media (max-width: 820px) {
+  .exp-row {
+    grid-template-columns: 1fr;
     gap: var(--space-md);
+    padding: var(--space-lg);
   }
 
-  .card-header {
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .card-meta {
-    align-items: flex-start;
+  .exp-aside {
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding-right: 0;
+    padding-bottom: var(--space-md);
   }
 
-  .timeline-marker {
-    width: 16px;
-  }
-
-  .marker-dot {
-    width: 12px;
-    height: 12px;
-  }
-
-  .timeline-item:first-child .marker-dot {
-    width: 14px;
-    height: 14px;
+  .exp-meta {
+    align-items: flex-end;
+    text-align: right;
   }
 }
 </style>
