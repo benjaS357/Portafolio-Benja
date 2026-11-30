@@ -1,0 +1,397 @@
+{
+  "gh-va-bus": {
+    "title": "VA-Bus — Bus Ticket Booking for Aerorutas",
+    "short_description": "Web platform for selling and booking bus tickets for Aerorutas.",
+    "description": "Complete bus ticket reservation system for Aerorutas (Venezuela). The Django REST Framework backend manages trips, buses, routes, seat layouts, seat-selection bookings, payment receipts, and users with JWT and Google OAuth; it also includes an external API integration module and backoffice. The frontend is a React + Vite SPA with a service layer and auth context. Production-ready with SQL Server, Nginx, systemd service, and DigitalOcean deployment guide."
+  },
+  "gh-autobus": {
+    "title": "Autobus — Fleet, Routes & Payments Management",
+    "short_description": "Django backend and Flutter app for transit operators: fleet, map routes, fares, and wallet.",
+    "description": "Bus operations system with fleet and operator registration, routes plotted on Google Maps and described in text, georeferenced stops, zones, and route or origin-destination fares. Includes an auto-pay wallet and a decoupled payment layer with an abstract provider ready for banking integration. Built with Django 5.2 + DRF with OpenAPI docs and a Flutter mobile app for login, routes, maps, fares, and payments. Stop proximity uses Haversine without requiring PostGIS."
+  },
+  "gh-damasco-ia": {
+    "title": "Damasco AI — Gemini Assistant Connected to SAP Business One",
+    "short_description": "Gemini-powered chat that queries SAP Business One in natural language.",
+    "description": "Virtual assistant built in Django integrating Google Gemini (API Key or Vertex AI) with SAP Business One Service Layer. It interprets natural-language requests, builds the right OData query via function calling, and returns items, business partners, orders, invoices, warehouses, or price lists. Stores chat history, exposes REST endpoints, and includes an admin panel. Version 2.0 (private repo) evolves it into a CrewAI multi-agent system with SAP query, data analysis, sales forecasting, executive reporting, and inventory optimization agents, distributed execution on Ray, ChromaDB vector memory, Redis cache, PDF/Excel export, monitoring, and Docker deployment."
+  },
+  "gh-damasco-monitor": {
+    "title": "Exchange Rate Monitor",
+    "short_description": "Automated USD, EUR, and Binance P2P rate monitor with history and chart dashboard.",
+    "description": "Custom Django system that periodically fetches USD and EUR rates from DolarVzla and Binance P2P (USDT/VES) on scheduled intervals, detects changes, logs only variations, and maintains full history. Features a web dashboard with real-time Chart.js graphs, normalized comparison charts, filterable history by date and source, Django admin, management commands to run monitors individually or together, and a Windows service setup guide."
+  },
+  "gh-add-distribucion": {
+    "title": "ADD — Distribution & Normalization System",
+    "short_description": "Django system to upload, normalize, and audit distribution plans between distribution centers and stores.",
+    "description": "Internal tool that ingests Excel planning and dispatch files, normalizes them against master catalogs of distribution centers (CEDIS), branches, regions, and regional managers, and flags missing products, pricing anomalies, and origin errors to resolve from the web. Includes a master library, ID mapping, normalized dashboard, and dozens of data analysis and verification scripts. Includes both the initial version (ADD) and the expanded version with master library and CEDIS correction (ADBD)."
+  },
+  "gh-frontend-bvc": {
+    "title": "Frontend BVC — Caracas Stock Exchange Dashboard",
+    "short_description": "React stock market dashboard with live quotes, charts, USD tracking, and predictions.",
+    "description": "Web interface to track the Caracas Stock Exchange: ticker tape, summary cards, equities table with sparklines, 30-day per-symbol history, USD evolution, prediction grid, and record analytics. Consumes a custom API via reusable hooks, supports light and dark themes, and deploys on Vercel."
+  },
+  "gh-ivoo-ventas": {
+    "title": "Ivoo Sales (RV) — Commercial Support App",
+    "short_description": "Flutter app for sales teams: invoices, clients, daily reports, and calculation tools.",
+    "description": "Mobile application for the Ivoo sales team. Allows logging daily invoices via form, generating daily reports, browsing history, managing client portfolios, and requesting user access. Includes utility tools: currency converter, discount calculator, and Cashea installment calculator. Built with Flutter and Provider with auth and database services."
+  },
+  "gh-sinpel": {
+    "title": "SINPEL — Technical Service & Spare Parts Inventory",
+    "short_description": "Django system for warranty cases, technical support, and spare parts inventory.",
+    "description": "Web platform for SINPEL, a home appliances and electronics repair service. Logs incoming units with customer data, invoice, serial number, faults, accessories, and condition; tracks shipments to and from the service center; and manages spare parts inventory with bulk imports. The expanded version adds an API, per-branch PDF reports, multi-serial tracking, parts consumed, 48-hour dispatch tracking, and Cloudflare Tunnel scripts."
+  },
+  "gh-menuweb": {
+    "title": "MenuWeb — Digital QR Menu for Restaurants",
+    "short_description": "QR-code web menu managed from Django: categories, dishes, ingredients, and themes.",
+    "description": "Digital menu platform for restaurants. Manage categories (regular, specials, drinks, desserts), dishes with pricing, availability, and featured status, ingredients with images, venue info, and custom backgrounds from Django admin. Generates QR codes for table scanning; frontend built with HTML, CSS, JavaScript, and Tailwind via PostCSS."
+  },
+  "gh-lidotel": {
+    "title": "Lidotel — Travel Agency Loyalty Platform",
+    "short_description": "Django points & rewards system for travel agencies booking hotel stays.",
+    "description": "Hotel loyalty platform where each travel agency has an account and earns points per reservation based on room type, stay length, and add-on services (transfers, tours, spa), with high-season or last-minute multipliers and guest-volume bonuses. Manages reservation states, admin-configurable point rules, and Chart.js analytics over Jazzmin."
+  },
+  "gh-quigua": {
+    "title": "Quigua — Inventory & Shopping Lists",
+    "short_description": "Django web app to control stock by category and generate purchase lists.",
+    "description": "Web application for venue inventory control: categorized products with units, quantities, and minimum stock thresholds, automated restock alerts, update history, and shopping lists with items, notes, and completion workflow. Customized admin panel (admin_interface, CKEditor, StreamField) and management commands for data seeding."
+  },
+  "gh-stock-compra": {
+    "title": "Inn Stock & Purchasing App",
+    "short_description": "Flutter app for inn inventory, product consumption tracking, and shopping lists.",
+    "description": "Cross-platform mobile app for managing an inn's inventory: categories, detailed product forms, usage/consumption logging, and shopping lists generated directly from low stock. Features an interactive tutorial and feature-based architecture using Provider."
+  },
+  "gh-turismo-ai": {
+    "title": "Mérida Virtual Tourism Assistant",
+    "short_description": "Rasa chatbot with Django API recommending restaurants, sights, and activities in Mérida.",
+    "description": "Conversational assistant for tourists in Mérida (Venezuela). The Rasa bot understands intents such as finding restaurants, landmarks, outdoor activities, museums, shopping, or nightlife, returning curated lists with type, address, and hours. Data lives in a Django REST Framework API queried by custom Rasa actions."
+  },
+  "gh-ai-asesor-compras": {
+    "title": "AI Shopping Advisor — E-commerce with Rasa Assistant",
+    "short_description": "Django store featuring a conversational bot that searches products, brands, and price ranges.",
+    "description": "Django e-commerce platform (catalog, cart, and users) paired with a Rasa assistant that helps shoppers search products and brands, filter by name, description, and price range via conversational forms, and adapt tone to user sentiment. Includes an NLTK-powered product filter developed in Google IDX."
+  },
+  "gh-bot-financiero": {
+    "title": "Finance Bot — Personal Finance Assistant",
+    "short_description": "Rasa chatbot with Django backend to check balances, log expenses, and review history.",
+    "description": "Conversational personal finance assistant. Rasa handles intents for checking account balance, viewing transaction history, and logging expenses via form (amount and category), alerting users when exceeding 80% of their monthly budget. A Django backend persists data and serves the UI, launched alongside Rasa via a single script."
+  },
+  "gh-django-launcher": {
+    "title": "Django Launcher — Desktop Runner for Django Projects",
+    "short_description": "Electron app that clones a GitHub repo and runs its Django server inside a native window.",
+    "description": "Electron desktop utility that takes a GitHub repo URL, clones it into a safe directory, locates manage.py, starts the Django server, and renders the app inside the desktop window. Persists configuration, shows a splash screen on subsequent launches, and cleanly stops the server on exit. Built to deliver Django apps to non-technical users."
+  },
+  "gh-seac": {
+    "title": "SEAC — Retail Store Schedule Control",
+    "short_description": "Flask tool processing Excel opening and closing schedules for shopping mall stores.",
+    "description": "Flask web application built during the internship at A.S 28 La Candelaria. Ingests store schedule reports (Candelaria Center and Sambil), runs VBA macros on Excel files, cleans and tabulates daily data with Pandas, computes openings, closings, and exceptions, and visualizes diagnostics with Plotly. Exports to CSV/XLSX and stores records in MySQL."
+  },
+  "gh-ocsinventory": {
+    "title": "OCS Inventory NG Implementation",
+    "short_description": "Deployment and configuration of OCS Inventory NG for IT asset management.",
+    "description": "Deployment of OCS Inventory NG 2.11 server during the internship at A.S 28 La Candelaria (Constructora - Sambil) to inventory IT hardware and assets. Includes server configuration (Apache, API, and reporting), database backups, and documented startup scripts."
+  },
+  "gh-osticket": {
+    "title": "osTicket Help Desk Implementation",
+    "short_description": "IT support ticketing help desk deployed with osTicket at Sambil.",
+    "description": "Installation and customization of osTicket as an internal IT service desk at A.S 28 La Candelaria (Constructora - Sambil). Includes the configured instance (osTicket-sambil) and test database backup."
+  },
+  "gh-ecommerce-django": {
+    "title": "Django E-commerce Platform",
+    "short_description": "Online store with product catalog, shopping cart, accounts, and custom admin.",
+    "description": "Modular Django e-commerce platform featuring product catalog with images, shopping cart, custom user forms, and an enhanced admin module using django-admin-interface with custom templates and styles per app."
+  },
+  "gh-ecommerce-idx": {
+    "title": "Google IDX E-commerce with Smart NLP Filter",
+    "short_description": "Django store built in Google IDX featuring a natural-language product search bot.",
+    "description": "Evolution of the Django e-commerce built in Google IDX (Nix): catalog, cart, and user apps with signals, decorators, and SCSS. Incorporates a product-filtering bot using NLTK (Spanish tokenization, lemmatization, and stopword removal) to translate natural queries into database lookups."
+  },
+  "gh-lumi-booth": {
+    "title": "Lumi Booth — Browser Photo Booth",
+    "short_description": "In-browser photo booth with filters, templates, stickers, and PNG/PDF downloads.",
+    "description": "React + Vite web app that turns any device camera into a photo booth: captures photo sequences, applies filters, lets users choose templates (strip or grid), themes, stickers, and dated captions, and exports to PNG or PDF. All processing happens locally in the browser for complete privacy."
+  },
+  "gh-nuestra-noche": {
+    "title": "The Sky That Saw Us — Custom Star Map",
+    "short_description": "Interactive React gift page rendering the real night sky of a specific date and place.",
+    "description": "Single-page interactive experience commemorating a moment by drawing the exact night sky over Valencia, Carabobo: the star disc animates stars, constellations, and cardinal points interactively, paired with live counters and a parallax starfield with shooting stars. Built with React + Vite from a real star catalog."
+  },
+  "gh-currucumor": {
+    "title": "A Special Date — Interactive Web Experience",
+    "short_description": "Playful Next.js interactive page with stages, secret passkey, and confetti finale.",
+    "description": "Interactive Next.js site deployed on Vercel: blooming flower wall, runaway button, three-step date planner generating a copyable message, passkey-protected secret page, and a confetti/hearts finale. Also preserves the original vanilla HTML/CSS/JS version."
+  },
+  "gh-calculadora-traslacion": {
+    "title": "2D/3D Translation & Rotation Calculator",
+    "short_description": "Google Colab notebook computing and plotting 2D/3D geometric transformations.",
+    "description": "University project in Jupyter / Google Colab applying 2D and 3D translations and rotations to geometric figures via transformation matrices, displaying step-by-step math and Matplotlib plots."
+  },
+  "gh-calculadora-tkinter": {
+    "title": "Tkinter Desktop Calculator",
+    "short_description": "Desktop calculator with length and volume unit conversions.",
+    "description": "Python desktop app with Tkinter UI performing arithmetic operations and conversions between length units (meters, centimeters, millimeters, feet, yards, miles) and capacity units (liters, milliliters, gallons, quarts, pints, ounces)."
+  },
+  "gh-ducks-dodge": {
+    "title": "Duck's Dodge — Pygame Arcade Game",
+    "short_description": "Python arcade game: dodge falling hazards and beat your high score.",
+    "description": "Arcade game developed with Pygame: guide a duck dodging falling objects with escalating speed and spawn rate, score tracking, instant restart, and retro aesthetics."
+  },
+  "gh-mega-cars-wash": {
+    "title": "Mega Cars Wash — Car Wash Website",
+    "short_description": "Car wash website with user auth built across three separate tech stacks.",
+    "description": "Web platform for Mega Cars Wash built in three independent versions: JavaScript + Firebase (Google & Facebook auth, posts, messages), PHP + MySQL, and an initial HTML/CSS/JS build."
+  },
+  "gh-pagina-registro": {
+    "title": "Academic Registration System",
+    "short_description": "Student, teacher, and grade management system built with PHP and MySQL.",
+    "description": "Academic registration web app built with PHP and MySQL: enroll students and teachers, record grades, and run queries with HTML/CSS UI and database backups."
+  },
+  "gh-pagina-videojuegos": {
+    "title": "Video Games Showcase Website",
+    "short_description": "Informational gaming site crafted with HTML, CSS, and JavaScript.",
+    "description": "Static multi-section video games website featuring an image gallery and interactive JavaScript elements, created as a front-end layout and styling project."
+  },
+  "gh-rasa-base": {
+    "title": "Rasa Base Chatbot Template",
+    "short_description": "Foundational Rasa conversational assistant with intents, rules, stories, and custom actions.",
+    "description": "Rasa 3 starter chatbot project: NLU training data, rules, stories, response domain, custom Python actions, and a minimal HTML chat widget. Served as the foundation for the e-commerce, tourism, and finance assistants."
+  },
+  "gh-portafolio": {
+    "title": "MastersLogic Portfolio — This Website",
+    "short_description": "Bilingual Vue 3 portfolio with admin panel, Supabase backend, and offline JSON fallback.",
+    "description": "Personal portfolio built with Vue 3 and Vite: light/dark themes, ES/EN bilingual toggle, filterable & searchable projects, experience timeline, services, flyers, and WhatsApp conversion flows. Content syncs with Supabase and falls back seamlessly to local JSON when offline. Includes a protected /admin panel and downloadable full backup."
+  },
+  "gh-auditoria-damasco": {
+    "title": "DAMASCO Store Audit System",
+    "short_description": "Store evaluations with auditors, regional managers, SAP warranties, and a Flutter price-audit app.",
+    "description": "Django 5 web platform to audit and score retail chain stores. Admins define evaluation templates (scoring or checklists), sections, and items, assigning them to store auditors while regional managers view only their territory. Integrates SAP Business One for ticket warranties and pending invoice pickups, plus a companion Flutter app (damasco_precios) to audit shelf prices against Excel campaigns."
+  },
+  "gh-auditoria-gastos": {
+    "title": "Movements & Expense Audit System",
+    "short_description": "Daily expense logging by category and bank with Bs/USD exchange rates and exports.",
+    "description": "Django application for auditing corporate transactions and expenses: category and bank catalogs, daily logging with VES/USD exchange rate, intake forms, data exports, and maintenance CLI commands."
+  },
+  "gh-bnpl-bancoadmin": {
+    "title": "Read-Only E-commerce Admin (BNPL)",
+    "short_description": "Strictly read-only Django admin over the SQL Server e-commerce and BNPL credit database.",
+    "description": "Django admin panel to safely inspect all 95 tables of the e-commerce SQL Server database without risk of modification. Read-only access is enforced across three layers: unmanaged inspectdb models, a database router blocking writes and migrations, and a zero-mutation admin, while Django's internal tables run on local SQLite."
+  },
+  "gh-casheaform": {
+    "title": "Cashea Reporting Portal",
+    "short_description": "Logging and reporting of Cashea-financed orders by store, brand, and buyer.",
+    "description": "Django portal connected to SQL Server to log Cashea-financed sales: order and invoice numbers, buyer info, store, brand, group, and sale amounts. Includes entry forms, period reports, and SQL schema scripts."
+  },
+  "gh-claude-damasco": {
+    "title": "Marketing Portal with Claude AI Agents",
+    "short_description": "Next.js portal with three specialized AI agents for strategy, image prompts, and video scripts.",
+    "description": "Private web portal featuring three marketing AI agents: Analyst (strategy, editorial calendars, copy review), Visuals (image generator prompts), and Video (Reels & HeyGen scripts). Each agent automatically receives brand context from a settings panel, uses prompt caching to cut token costs, persists conversations, includes an ideas library, and authenticates via NextAuth + Prisma."
+  },
+  "gh-compras": {
+    "title": "Central Procurement System",
+    "short_description": "Django backend for purchase requests, quotes, vendors, and inventory integrated with SAP.",
+    "description": "Enterprise procurement hub: batched purchase requests, quotes, vendors, inventory, departments, and email alerts, with SAP-synced catalogs, SQL Server replication, MongoDB sync, and centralized JWT login allowing external systems to submit requests via API. Includes server deployment docs and Flutter/JS clients."
+  },
+  "gh-consulta-pedido": {
+    "title": "SAP Order Lookup Portal",
+    "short_description": "Real-time dashboard and monitor for orders and requests read directly from SAP Business One.",
+    "description": "Django portal directly connected to SAP Business One to inspect orders and requests by store: dashboard, real-time monitor, request details, distribution center validation, and data analysis scripts."
+  },
+  "gh-croem-integration": {
+    "title": "Croem Payment Integration (ASP.NET MVC)",
+    "short_description": "In-store checkout and payment transaction logging powered by the Croem API.",
+    "description": "ASP.NET Core MVC app integrating the Croem payment gateway: checkout flow, payment transactions with invoice, amount, reference, and notes, seeded store users and cashiers, and a strongly-typed API service backed by Entity Framework and SQL Server."
+  },
+  "gh-davila-app": {
+    "title": "DAMASCO Executive Management — MVC & Mobile App",
+    "short_description": "ASP.NET Core server with web admin and REST API for a React Native tasks, minutes & org-chart app.",
+    "description": "Dual-purpose ASP.NET Core 8 backend: session-based MVC admin panel plus REST API for a React Native mobile app. Manages department tasks and deliverables, users, meeting minutes, push notifications, executive dashboard, calendar, and corporate org chart using Dapper over SQL Server."
+  },
+  "gh-django-servicio": {
+    "title": "SQL-Queries-as-API Service",
+    "short_description": "Registers read-only SELECT queries against SAP and publishes each as a dedicated API endpoint.",
+    "description": "Django application where read-only SQL queries are registered with name, slug, description, and status, automatically exposing them as REST API endpoints against SAP Business One's SQL Server database so external apps can safely consume data without direct DB access."
+  },
+  "gh-evaluacion-contraloria": {
+    "title": "Comptroller Evaluation Portal",
+    "short_description": "Django portal foundation for comptroller department audits and evaluations.",
+    "description": "Foundational Django portal for recording and reviewing comptroller department evaluations: project architecture, core app, templates, and styling prepared for audit forms."
+  },
+  "gh-giftcards": {
+    "title": "DAMASCO Gift Cards Platform",
+    "short_description": "Customizable gift cards, SAP-synced credit plans, and dedicated customer, cashier & treasury flows.",
+    "description": "Gift card platform built with Django and Vue: customizable visual card templates (image or AI-generated HTML), credit plans synced from SAP Business One, admin-reviewed requests and payments, and role-specific workflows for customers, cashiers, employers, and treasury."
+  },
+  "gh-kommo-gemini": {
+    "title": "Kommo x Gemini — Automated CRM Replies",
+    "short_description": "Node.js backend connecting Kommo Salesbot with Gemini to reply on WhatsApp and Instagram.",
+    "description": "Express server receiving Kommo CRM Salesbot webhooks when customers message via WhatsApp or Instagram, processing inquiries with Google Gemini while preserving conversation history, and returning responses for the bot to send. Features customizable system prompts and setup guides."
+  },
+  "gh-mercadeo-x-cloud": {
+    "title": "Mercadeo x Cloud — AI Marketing Suite",
+    "short_description": "Django API and Vue frontend with video, ideation, campaign, copy, visual, and brand strategy modules.",
+    "description": "Gemini-powered marketing suite: video generator, idea generator, campaign builder, copy workshop, visual lab, and brand strategy. The Django backend logs every generation with module, prompt, output, and model used; the Vue + Vite frontend features a custom token-based design system."
+  },
+  "gh-mercantil-pagos": {
+    "title": "Mercantil Payment Button — Sandbox Environment",
+    "short_description": "Django service handling bank webhooks and redirect pages for Banco Mercantil certification.",
+    "description": "Minimal Django service to certify Banco Mercantil's Web Payment Button: HTTPS webhook endpoint receiving transaction outcomes, post-checkout redirect page, and admin inspection panel. Persists raw payloads, exposes local endpoints via Cloudflare Tunnel, and includes a bank-call simulator."
+  },
+  "gh-campanas-sms": {
+    "title": "Damasco Tecno SMS Campaigns",
+    "short_description": "Scheduled SMS broadcasts to customers who purchased within a date range based on SAP invoices.",
+    "description": "Django service for scheduling SMS campaigns: define a date window and message, query SAP Business One for Damasco Tecno product invoices in that period, and dispatch SMS via Movistar's platform. Tracks every delivery with unique IDs and statuses via an automated scheduler."
+  },
+  "gh-pago-otp": {
+    "title": "POS OTP Payments System",
+    "short_description": "One-time-password checkout: cashier initiates payment, customer confirms OTP, bank settles.",
+    "description": "Django system for OTP-verified checkout payments: cashiers initiate a tokenized payment with customer ID, phone, and amount; tracks full lifecycle (OTP sent, payment submitted, completed, expired, or failed) with bank integration and attached receipts, plus PDF cashier guides."
+  },
+  "gh-pasarela-pagos": {
+    "title": "Croem & Mercantil Payment Gateway",
+    "short_description": "ASP.NET Core integration combining Banco Mercantil Gateway and Croem 3DS with card widget.",
+    "description": "ASP.NET Core application implementing a payment gateway over Banco Mercantil's Token Service API and Croem's 3DS service, complete with the bank's card widget, controllers, services, API manual, and usage documentation."
+  },
+  "gh-quiniela": {
+    "title": "DAMASCO Football Pool (Quiniela)",
+    "short_description": "Internal employee football prediction pool with matches, picks, and scoring engine.",
+    "description": "ASP.NET Core MVC web app for a corporate football pool: admin-managed tournaments and matches, participant predictions authenticated by ID and PIN, tested scoring engine, leaderboards, flags, and avatars. Secrets secured outside git via user-secrets and env vars."
+  },
+  "gh-r4-integration": {
+    "title": "Banco R4 Integration — Debit API",
+    "short_description": "ASP.NET Core Web API for Banco R4 debits and signed security callbacks.",
+    "description": "ASP.NET Core Web API integrating Banco R4 services: debit requests, callback handlers, cryptographic signing and validation service, health checks, debug endpoints, Postman collection, and team API guide."
+  },
+  "gh-rrhh-gde": {
+    "title": "GDE — Digital HR Records Management",
+    "short_description": "Employee dossiers with encrypted files, regional role scoping, audit logs, and expiration alerts.",
+    "description": "HR system in Django + HTMX for HQ and regional branches: per-employee dossiers with versioned, Fernet-encrypted documents at rest, three geographically scoped roles enforced across all queries, immutable access audit log, soft-delete trash, optional compression, expiration alerts, completeness checklists, and multi-currency compensation."
+  },
+  "gh-cloudflare-tunnels": {
+    "title": "Cloudflare Tunnels & Routes Automation",
+    "short_description": "Python CLI that provisions Cloudflare tunnels and DNS records declaratively from JSON.",
+    "description": "Command-line utility reading a JSON specification of desired tunnels and routes and provisioning them automatically via the Cloudflare API—supporting multi-hostname tunnels, local services, and path filters to publish internal apps over HTTPS without manual dashboard edits."
+  },
+  "gh-secure-api-ventia": {
+    "title": "Secure Ventia API Consumer",
+    "short_description": "ASP.NET Core MVC app consuming the Ventia API through typed services and Razor views.",
+    "description": "ASP.NET Core MVC web client for the Ventia API: service interface and implementation, strongly-typed response models, controller, and Razor views keeping credentials safely outside source code."
+  },
+  "gh-socios-negocios": {
+    "title": "Business Partners — DAMASCO Credit Portal",
+    "short_description": "Credit portal for SAP-linked partner companies with cashier, regional, and corporate roles.",
+    "description": "Django system managing corporate business partner credit lines: roles for admin, regional manager, cashier, managing company, and partner company—each linked to their SAP Business One partner code—with usage logging, receipt uploads, optimized SAP queries, and branded UI."
+  },
+  "gh-vendedores": {
+    "title": "DAMASCO Salespeople — Goals App & API",
+    "short_description": "FastAPI sales-goals API paired with a role-based Flutter app and Django web panel.",
+    "description": "Commercial team suite: FastAPI REST API with salesperson registration/login, monthly sales goals per rep and branch read from SQL Server, and Swagger docs; Flutter app with tailored dashboards for reps, store managers, regional managers, and VPs, plus wallet and notifications; and a Django web panel."
+  },
+  "gh-webscraping": {
+    "title": "Competitor Price Scraper",
+    "short_description": "Extracts product names, prices, brands, and stock from Multimax, Daka, and SoyTechno.",
+    "description": "Python scrapers crawling competitor sitemaps and parsing HTML (JSON-LD, data attributes, and RSC payloads) to extract names, USD/VES prices, descriptions, brands, SKUs, availability, and images across thousands of products with parallel downloads and CSV/JSON exports."
+  },
+  "gh-zelle-tiendas": {
+    "title": "Store Zelle Payment Approvals",
+    "short_description": "Branches submit Zelle payment proofs for treasury approval, paired with SAP sales reports.",
+    "description": "Django workflow where branches submit received Zelle payments with up to three receipt photos, ID, amount, and concept; treasury reviews and approves or rejects them with full timestamps. Includes a second module pulling SAP sales reports by branch and date."
+  },
+  "gh-transporte": {
+    "title": "DAMASCO Transport & Logistics Form",
+    "short_description": "Fleet dispatch, driver stipends, escorts, tolls, and freight built with Django REST and Vue.",
+    "description": "Logistics management platform with Django REST API and Vue + TypeScript frontend: vehicle assignments, warehouse dispatches, driver and escort stipends with extra days and tolls, freight, repairs, spare parts, employees, and banks. Syncs SQL Server catalogs with full change auditing."
+  },
+  "gh-consolidado": {
+    "title": "Consolidated Price Catalog",
+    "short_description": "Imports Excel consolidated pricing sheets and serves them as a USD & VES web catalog.",
+    "description": "Django app importing Excel price consolidations and maintaining product codes, descriptions, brands, base and retail USD prices, taxable base, VAT, and bolívar equivalents with scripted seeding."
+  },
+  "gh-cloudsong": {
+    "title": "CloudSong — Personal Cloud Music Streaming",
+    "short_description": "Django server downloading and cataloging music with Flutter, Ionic, and React Native offline apps.",
+    "description": "Personal music streaming platform: Django backend downloads high-quality MP3 audio from YouTube and Spotify, extracts metadata and cover art, analyzes mixes, and exposes a token-authenticated REST API. Client apps support login, search, full playback controls, playlists, offline downloads, and URL uploads across Flutter, Ionic (Angular/React/Vue), and React Native."
+  },
+  "gh-cloud-file": {
+    "title": "SyncServer — Private Cloud File Storage",
+    "short_description": "Personal cloud storage with folders, shareable links, and an Electron desktop client.",
+    "description": "Private Django file cloud: per-user nested folders, up to 1 GB uploads with MD5 verification, toggleable tokenized public share links, Bootstrap 5 web explorer, and REST API. Paired with Manager File, an Electron + React desktop client with login, dashboard, and notifications."
+  },
+  "gh-chatia": {
+    "title": "ChatIA — Gemini Web Chat",
+    "short_description": "Django web chat with persisted conversations and messages powered by the Gemini API.",
+    "description": "Django chat application powered by Google Gemini: titled and dated conversations, persisted user and assistant messages, decoupled Gemini client, and clean web UI. Served as the generic foundation later tailored for enterprise SAP workflows."
+  },
+  "gh-cilc": {
+    "title": "CILC — Inventory & PDF Shopping Lists",
+    "short_description": "Django inventory with stock alerts, automated PDF shopping lists, roles, and backups.",
+    "description": "Django inventory system: categorized products with min/max stock thresholds, low-stock and overstock alerts, manual movement logs, and dashboard. Shopping lists auto-suggest low-stock items, export to PDF via ReportLab, and auto-post stock entries upon completion."
+  },
+  "gh-hc-historial": {
+    "title": "Aesthetic Clinic Medical Records",
+    "short_description": "Patients, appointments, clinical records, services, and PDF consent forms for an aesthetic clinic.",
+    "description": "Django electronic health records platform for an aesthetic center: patients, appointments, medical histories, services, portal, and reporting modules, featuring per-treatment PDF informed consent forms (laser, HIFU, radiofrequency, IPL, botox)."
+  },
+  "gh-spa-gestion": {
+    "title": "Spa Management — Academy, Services & Client Portal",
+    "short_description": "Modular Django platform for a spa: auth, training academy, services catalog, and client portal.",
+    "description": "Comprehensive spa management web app: user profiles, analytics dashboard, academy module for classes and enrollments, service catalog, and client portal (ControlSpa) built with a modular feature architecture and dark glassmorphism UI."
+  },
+  "gh-csen-v1": {
+    "title": "CSEN — Comprehensive Commercial Management System",
+    "short_description": "Invoicing, cash register, multi-warehouse inventory, and reports in Django with Excel import and licensing.",
+    "description": "Commercial ERP built in Django for CSEN: invoicing with returns and accounts receivable, cash register control, multi-warehouse inventory, WeasyPrint PDF reports, RBAC roles, and multi-stage Excel inventory imports. Version 3 adds licensing, Supabase client, and automated backups."
+  },
+  "gh-csen-v2": {
+    "title": "CSEN v2.0 — REST API & Vue Desktop Frontend",
+    "short_description": "CSEN rebuilt on Django REST Framework with JWT, Swagger, and a Vue + Electron desktop client.",
+    "description": "Decoupled second generation of CSEN: Django 5.1 + DRF REST API with JWT authentication, Swagger docs, and modular apps (users, inventory, clients, vendors, invoicing, cash, reports) on MySQL; paired with a Vue + Vite frontend packaged as an Electron desktop app."
+  },
+  "gh-fix": {
+    "title": "Fix — Equipment & Spare Parts Marketplace",
+    "short_description": "Django marketplace with automated matching between spare-parts buyers and sellers.",
+    "description": "Peer-to-peer marketplace for equipment and spare parts: listings with up to six photos, condition, and compatibility specs, smart filtered search, saved search alerts, automated buyer-seller matching, reviews, configurable commissions, dynamic banners, and Google OAuth."
+  },
+  "gh-goldmach": {
+    "title": "GoldMach — Monetized Matching Social Network",
+    "short_description": "Social platform where unlocking a full profile is paid at the price set by each user.",
+    "description": "Django matching social network with two user roles: members who pay to unlock matches and creators who set their own pricing and duration. Free public preview profile, unlockable full profile with private photos, posts, likes, comments, favorites, photo messaging, creator wallet, and payment-gateway-ready checkout."
+  },
+  "gh-inventario-kardex": {
+    "title": "Kardex Inventory Management System",
+    "short_description": "Multi-warehouse Django inventory with inbound/outbound transfers, valued Kardex, and audit trails.",
+    "description": "Full-featured Django inventory platform: SKU catalog with units, pricing, and min/max stock; multi-warehouse location tracking with serials/lots; inbound, outbound, and transfer orders; FIFO and weighted-average valued Kardex; top sellers, shrinkage, and expiration reports; RBAC roles with audit log and CSV exports."
+  },
+  "gh-nomina": {
+    "title": "Modular Payroll System",
+    "short_description": "Multi-company payroll with dossiers, attendance, tax engine, severances, and bank dispersion.",
+    "description": "Modular Django payroll platform: multi-company and branch structure, digital employee dossiers, pay calendars, configurable rule engine (earnings, taxes, multi-currency), time & attendance tracking with overtime, severance simulator, and bank dispersion files."
+  },
+  "gh-portafolio-sofi": {
+    "title": "Sofi Portfolio",
+    "short_description": "React + Vite portfolio backed by Supabase with an Electron desktop CMS.",
+    "description": "Client portfolio website built in React + Vite featuring hero, about, services, portfolio, testimonials, and contact sections—stored in Supabase with migrations and RLS policies—paired with a custom Electron desktop admin panel."
+  },
+  "gh-projectmanager": {
+    "title": "ProjectManager — Desktop Workspace Hub",
+    "short_description": "Electron app organizing dev projects, launchers, notes, and tech stacks in one dashboard.",
+    "description": "Electron desktop utility centralizing development projects: project cards with tech stacks, quick launchers to open or run projects, JSON-persisted notes and settings, exportable backups, and a lightweight local server."
+  },
+  "gh-respaldo-sql": {
+    "title": "DB Manager — Django Backups & Data Portability",
+    "short_description": "Reusable Django app to create/restore backups and export/import data via web UI or CLI.",
+    "description": "Drop-in Django app for full database backups preserving foreign keys, one-click restore, selective app/model export in JSON, XML, or YAML, resilient imports, web dashboard with stats, automation CLI commands, and documented REST API."
+  },
+  "gh-server-tunnels": {
+    "title": "Cloudflare Tunnel Manager (Electron)",
+    "short_description": "Scans open localhost ports and spins up an independent Cloudflare Tunnel for each service.",
+    "description": "Electron desktop app that scans a localhost port range, lists active services, and opens an independent Cloudflare Tunnel per service in its own window—with auto-launch and one-click teardown."
+  },
+  "gh-showroots": {
+    "title": "Pulsar by ShowRoots — DJ & Talent Booking",
+    "short_description": "Curated platform to book DJs, musicians, and bands with quotes, payments, and partners.",
+    "description": "Vue + Django marketplace connecting clients with admin-vetted musical talent across four roles: Clients (browse without signing up, filter by city, genre, and budget, request quotes, pay deposits or full amounts, chat, and review), Talent (rich media profiles and hourly rates), Admins (curation & oversight), and Partners (referral commissions)."
+  },
+  "gh-vzdev": {
+    "title": "vz.dev — Desktop Tooling for Django Systems",
+    "short_description": "PyQt5 AdminPro Desktop with hardware licensing and Electron Django Manager server controller.",
+    "description": "Two desktop utilities under the vz.dev suite: AdminPro Desktop, a PyQt5 control panel with hardware-bound license activation, setup wizard, themes, and PyInstaller/Inno Setup installer; and Django Manager, an Electron app to start/stop Django servers, stream logs, switch ports, and run one-click JSON backups."
+  }
+}

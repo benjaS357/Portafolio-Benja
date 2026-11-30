@@ -8,6 +8,7 @@
 // ============================================
 
 import { registrarOrigen } from './origen'
+import { isSupabaseConfigured } from './supabase'
 
 // Tiempo que se sigue sondeando a Supabase antes de dar por buena la copia local
 export const TIMEOUT_MS = 60000
@@ -120,9 +121,10 @@ async function intentar({ query, local, transform, onError, onEarly }) {
     if (onEarly) onEarly(valorLocal)
   } catch (e) { /* mas abajo se prueba el ultimo recurso */ }
 
-  if (supabaseCaido) {
-    if (localListo) return { value: valorLocal, usingLocal: true, error: 'Sin conexion con Supabase' }
-    return { ...(await respaldo(local, onError)), error: 'Sin conexion con Supabase' }
+  if (!isSupabaseConfigured || supabaseCaido) {
+    const motivo = !isSupabaseConfigured ? 'Modo local (sin .env de Supabase)' : 'Sin conexion con Supabase'
+    if (localListo) return { value: valorLocal, usingLocal: true, error: motivo }
+    return { ...(await respaldo(local, onError)), error: motivo }
   }
 
   let ultimoError = null

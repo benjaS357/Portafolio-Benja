@@ -1,72 +1,93 @@
 <template>
   <section id="about" class="section about">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-image-wrapper reveal" ref="imageRef">
-          <div class="about-bg-glow"></div>
-          <div class="about-image-frame">
-            <img
-              v-if="aboutData.image_url"
-              :src="aboutData.image_url"
-              alt="Foto de perfil"
-              class="about-image"
-            />
-            <div v-else class="about-image-placeholder">
-              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
+      <div class="section-header" v-reveal>
+        <span class="section-eyebrow">{{ t('about.eyebrow') }}</span>
+        <h2 class="section-title">
+          {{ t('about.title') }} <span class="serif-italic">{{ t('about.titleAccent') }}</span>
+        </h2>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="bento-grid">
+        <!-- Card 1: Profile & Bio -->
+        <div class="bento-card bento-bio" v-reveal v-spotlight>
+          <div class="bio-top">
+            <div class="portrait-frame">
+              <img
+                v-if="aboutData.image_url"
+                :src="aboutData.image_url"
+                alt="Benjamín Velazco"
+                class="portrait-img"
+              />
+              <div v-else class="portrait-fallback">BV</div>
             </div>
-            <div class="about-image-border"></div>
+            <div class="bio-badge-col">
+              <span class="exp-pill">
+                <strong><CountUp :value="aboutData.years_exp || '3+'" /></strong>
+                <span>{{ t('about.yearsLabel') }}</span>
+              </span>
+              <h3 class="bio-name">Benjamín Velazco</h3>
+              <p class="bio-role">MastersLogic · Full Stack & Automation</p>
+            </div>
           </div>
-          <div class="about-exp-badge float">
-            <span class="exp-number"><CountUp :value="aboutData.years_exp || '3+'" /></span>
-            <span class="exp-label">Año(s) de<br>experiencia</span>
+
+          <p class="bio-text">
+            {{ isEn ? t('about.bio') : (aboutData.description || t('about.bio')) }}
+          </p>
+        </div>
+
+        <!-- Card 2: 4 Core Focus Pillars -->
+        <div class="bento-card bento-pillars" v-reveal="80" v-spotlight>
+          <h3 class="bento-heading">{{ t('about.pillarsTitle') }}</h3>
+          <div class="pillars-list">
+            <div v-for="(pillar, idx) in t('about.pillars')" :key="idx" class="pillar-item">
+              <span class="pillar-num">0{{ idx + 1 }}</span>
+              <div>
+                <h4 class="pillar-title">{{ pillar.title }}</h4>
+                <p class="pillar-desc">{{ pillar.desc }}</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="about-content reveal" ref="contentRef">
-          <div class="section-header" style="text-align: left;">
-            <h2 class="section-title">{{ aboutData.title || 'Sobre Mí' }}</h2>
+        <!-- Card 3: Stats Row -->
+        <div class="bento-card bento-stats" v-reveal="120">
+          <div class="stat-box">
+            <span class="stat-num"><CountUp :value="projectsCount || 79" suffix="+" /></span>
+            <span class="stat-lbl">{{ t('about.stats.projects') }}</span>
           </div>
-
-          <p class="about-description">
-            {{ aboutData.description || 'Soy un desarrollador apasionado por crear soluciones tecnológicas elegantes y funcionales.' }}
-          </p>
-
-          <div class="about-skills">
-            <h4 class="skills-title">Tech Stack</h4>
-            <div class="skills-grid stagger-children">
-              <span
-                v-for="(skill, i) in (aboutData.skills || defaultSkills)"
-                :key="i"
-                class="tech-tag"
-              >
-                <img
-                  v-if="getTechIcon(skill)"
-                  :src="getTechIcon(skill)"
-                  :alt="skill"
-                  class="tech-icon"
-                  loading="lazy"
-                />
-                {{ skill }}
-              </span>
-            </div>
+          <div class="stat-box">
+            <span class="stat-num"><CountUp :value="companiesCount || 3" suffix="+" /></span>
+            <span class="stat-lbl">{{ t('about.stats.companies') }}</span>
           </div>
+          <div class="stat-box">
+            <span class="stat-num"><CountUp :value="aboutData.years_exp || '3+'" /></span>
+            <span class="stat-lbl">{{ t('about.stats.years') }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">B2+ / 7/9</span>
+            <span class="stat-lbl">{{ t('about.stats.english') }}</span>
+          </div>
+        </div>
 
-          <div class="about-stats">
-            <div class="stat-item">
-              <span class="stat-number"><CountUp :value="projectsCount" suffix="+" /></span>
-              <span class="stat-label">Proyectos</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number"><CountUp :value="companiesCount" suffix="+" /></span>
-              <span class="stat-label">Empresas</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number"><CountUp :value="aboutData.years_exp || '1+'" /></span>
-              <span class="stat-label">Años Exp.</span>
-            </div>
+        <!-- Card 4: Tech Stack -->
+        <div class="bento-card bento-stack" v-reveal="160" v-spotlight>
+          <div class="stack-header">
+            <h3 class="bento-heading">{{ t('about.stackTitle') }}</h3>
+            <span class="stack-count">{{ skillList.length }} tools</span>
+          </div>
+          <div class="skills-grid">
+            <span v-for="(skill, i) in skillList" :key="i" class="tech-tag">
+              <img
+                v-if="getTechIcon(skill)"
+                :src="getTechIcon(skill)"
+                :alt="skill"
+                class="tech-icon"
+                loading="lazy"
+              />
+              {{ skill }}
+            </span>
           </div>
         </div>
       </div>
@@ -78,17 +99,17 @@
 import { ref, computed, onMounted } from 'vue'
 import { useSiteConfig } from '../composables/useSiteConfig'
 import { useProjects } from '../composables/useProjects'
+import { useI18n } from '../composables/useI18n'
 import { supabase } from '../lib/supabase'
 import { localExperiences } from '../lib/localData'
 import { loadWithFallback } from '../lib/dataSource'
-// Logos con color de marca (modulo compartido). Antes cada seccion tenia su
-// mapa con logos forzados a blanco y en el tema claro desaparecian.
 import { getTechIcon } from '../lib/techIcons'
 import CountUp from './CountUp.vue'
 
 const { getConfig } = useSiteConfig()
 const aboutData = computed(() => getConfig('about'))
 const { projects } = useProjects()
+const { isEn, t } = useI18n()
 
 const projectsCount = computed(() => projects.value.length || 0)
 
@@ -97,39 +118,24 @@ const companiesCount = computed(() => {
   const companies = experiences.value.map(e => e.company).filter(Boolean)
   return new Set(companies).size || 0
 })
+
 const defaultSkills = [
-  'Python', 'JavaScript', 'Dart', 'Django', 'Flask', 'Vue', 'Flutter',
-  'HTML', 'CSS', 'MySQL', 'SQLite3', 'PostgreSQL', 'SQL Server',
-  'Docker', 'Anaconda', 'VirtualBox', 'Cisco Packet Tracer',
-  'TensorFlow', 'Rasa', 'CrewAI', 'n8n', 'Odoo', 'SAP',
-  'FastAPI', 'Django REST API'
+  'Python', 'Django', 'FastAPI', 'Flask', 'JavaScript', 'Vue.js', 'React', 'Next.js',
+  'Flutter', 'Dart', 'C#', 'ASP.NET Core', 'SQL Server', 'PostgreSQL', 'MySQL',
+  'SAP', 'n8n', 'Docker', 'Gemini', 'Claude', 'CrewAI', 'Rasa', 'Odoo', 'Cloudflare'
 ]
 
-
-const imageRef = ref(null)
-const contentRef = ref(null)
+const skillList = computed(() => {
+  const fromConfig = aboutData.value?.skills
+  return Array.isArray(fromConfig) && fromConfig.length ? fromConfig : defaultSkills
+})
 
 onMounted(async () => {
-  // Las animaciones se enganchan primero: antes esperaban al fetch y la
-  // seccion se quedaba invisible todo lo que tardara Supabase en fallar.
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible')
-      }
-    })
-  }, { threshold: 0.15 })
-
-  if (imageRef.value) observer.observe(imageRef.value)
-  if (contentRef.value) observer.observe(contentRef.value)
-
-  // El contador de empresas puede llegar despues
   const res = await loadWithFallback({
     nombre: 'Sobre mi (empresas)',
     query: () => supabase.from('experiences').select('company'),
     local: localExperiences,
     onError: [],
-    // Pinta lo local al instante; si Supabase contesta, lo reemplaza
     onEarly: valor => { experiences.value = valor }
   })
   experiences.value = res.value || []
@@ -137,177 +143,239 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.about-grid {
+.bento-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: var(--space-3xl);
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-lg);
+}
+
+.bento-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.bento-card:hover {
+  border-color: var(--color-border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.bento-bio {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.bento-pillars {
+  grid-column: span 5;
+}
+
+.bento-stats {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--color-bg-deep);
+}
+
+.bento-stack {
+  grid-column: span 12;
+}
+
+.bio-top {
+  display: flex;
   align-items: center;
+  gap: var(--space-lg);
 }
 
-.about-image-wrapper {
-  position: relative;
-  z-index: 1;
-  /* Del ancho del marco: asi la insignia se ancla a la foto y no a la columna.
-     Sin overflow hidden, que recortaba la insignia que sobresale 16px. */
-  max-width: 380px;
-}
-
-.about-bg-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  /* El degradado ya se desvanece al 60%: al 100% no se sale del viewport */
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, var(--color-accent-subtle) 0%, transparent 60%);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.about-image-frame {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  /* Cuadrado: el logo es 500x500 y con 4:5 + cover se cortaban los lados */
-  aspect-ratio: 1;
+.portrait-frame {
+  width: 96px;
+  height: 96px;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  /* Blanco fijo: la imagen trae fondo blanco y con contain se veria el borde */
   background: #FFFFFF;
   border: 1px solid var(--color-border);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
 }
 
-.about-image {
+.portrait-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
 }
-.about-image-placeholder {
+
+.portrait-fallback {
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--color-bg-elevated) 0%, var(--color-bg-surface) 100%);
-  color: var(--color-text-muted);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-accent);
 }
 
-.about-image-border {
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--color-accent), transparent 60%);
-  opacity: 0.3;
-  pointer-events: none;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: xor;
-  -webkit-mask-composite: xor;
-  padding: 1px;
-}
-
-.about-exp-badge {
-  position: absolute;
-  bottom: -16px;
-  right: -16px;
+.bio-badge-col {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-pill {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: 16px 20px;
-  /* Opaco a proposito: la insignia pisa la foto (fondo blanco) y con el
-     fondo translucido el texto se perdia en modo oscuro */
-  background: var(--color-bg);
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-subtle);
   border: 1px solid var(--color-border-accent);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--color-accent-subtle);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
-.exp-number {
-  font-family: var(--font-heading);
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.bio-name {
+  font-size: var(--text-2xl);
+  font-weight: 800;
 }
 
-.exp-label {
+.bio-role {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  line-height: 1.3;
 }
 
-.about-description {
-  font-size: var(--text-lg);
-  margin-bottom: var(--space-xl);
+.bio-text {
+  font-size: var(--text-base);
   line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
 }
 
-.skills-title {
-  font-size: var(--text-sm);
+.bento-heading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.1em;
   color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-subtle);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pillar-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.pillar-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 2px solid var(--color-border-accent);
+}
+
+.stat-num {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.stat-lbl {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stack-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: var(--space-md);
+}
+
+.stack-header .bento-heading {
+  margin-bottom: 0;
+}
+
+.stack-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
 }
 
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xl);
+  gap: 8px;
 }
 
-.about-stats {
-  display: flex;
-  gap: var(--space-2xl);
-  padding-top: var(--space-xl);
-  border-top: 1px solid var(--color-border);
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stat-number {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-accent);
-}
-
-.stat-label {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 768px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
+@media (max-width: 960px) {
+  .bento-bio,
+  .bento-pillars {
+    grid-column: span 12;
   }
 
-  .about-image-wrapper {
-    max-width: 280px;
-    margin: 0 auto;
+  .bento-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .bio-top {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .about-image-frame {
-    max-width: 280px;
+  .bento-stats {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-md);
   }
 
-  .about-exp-badge {
-    right: -8px;
-    bottom: -12px;
-    padding: 12px 16px;
-  }
-
-  .about-stats {
-    justify-content: space-between;
+  .stat-num {
+    font-size: var(--text-2xl);
   }
 }
 </style>

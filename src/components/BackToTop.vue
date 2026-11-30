@@ -1,7 +1,13 @@
 <template>
   <Transition name="btt">
-    <button v-if="visible" class="back-to-top" @click="scrollToTop" aria-label="Volver arriba">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button
+      v-if="visible"
+      type="button"
+      class="back-to-top"
+      @click="scrollToTop"
+      :aria-label="t('floating.backToTop')"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 19V5M5 12l7-7 7 7"/>
       </svg>
     </button>
@@ -10,11 +16,13 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '../composables/useI18n'
 
+const { t } = useI18n()
 const visible = ref(false)
 
 function handleScroll() {
-  visible.value = window.scrollY > 600
+  visible.value = window.scrollY > 550
 }
 
 function scrollToTop() {
@@ -28,16 +36,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 <style scoped>
 .back-to-top {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 46px;
-  height: 46px;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--color-bg-elevated);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
   color: var(--color-text-secondary);
@@ -50,7 +56,6 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 .back-to-top:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);
-  box-shadow: var(--shadow-accent);
   transform: translateY(-3px);
 }
 
@@ -63,14 +68,5 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 .btt-leave-to {
   opacity: 0;
   transform: translateY(12px) scale(0.9);
-}
-
-@media (max-width: 768px) {
-  .back-to-top {
-    bottom: 20px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
-  }
 }
 </style>
