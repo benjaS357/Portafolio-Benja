@@ -148,11 +148,31 @@ const { t } = useI18n()
 
 @media (max-width: 640px) {
   .cta-card {
-    padding: var(--space-2xl) var(--space-lg);
+    padding: var(--space-xl) 20px;
+    border-radius: var(--radius-xl);
+  }
+
+  .cta-title {
+    font-size: clamp(1.4rem, 6vw, 1.85rem);
+  }
+
+  .cta-text {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: var(--space-lg);
   }
 
   .cta-actions .btn {
     width: 100%;
+  }
+
+  .cta-perks {
+    gap: 8px 16px;
   }
 }
 </style>

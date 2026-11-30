@@ -188,6 +188,29 @@ function getIcon(name) {
 @media (max-width: 600px) {
   .services-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .service-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .service-top {
+    margin-bottom: var(--space-md);
+  }
+
+  .service-icon-wrapper {
+    width: 42px;
+    height: 42px;
+  }
+
+  .service-title {
+    font-size: var(--text-lg);
+  }
+
+  .service-description {
+    margin-bottom: var(--space-lg);
   }
 }
 </style>

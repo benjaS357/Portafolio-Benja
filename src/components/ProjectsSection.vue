@@ -807,12 +807,83 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .projects-head {
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
   }
 
   .search-box {
     max-width: 100%;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .project-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .project-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .project-info {
+    padding: var(--space-md);
+  }
+
+  .modal-heading h3 {
+    font-size: var(--text-xl);
+  }
+
+  .modal-cover {
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-md);
+  }
+
+  .modal-description {
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-sm);
+  }
+
+  .modal-tech-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 6px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .tech-card {
+    padding: 10px 6px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
   }
 }
 </style>

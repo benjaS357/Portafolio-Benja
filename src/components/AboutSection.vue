@@ -156,6 +156,7 @@ onMounted(async () => {
   padding: var(--space-xl);
   position: relative;
   overflow: hidden;
+  min-width: 0;
   transition: border-color var(--duration-normal) var(--ease-out),
               box-shadow var(--duration-normal) var(--ease-out);
 }
@@ -364,18 +365,55 @@ onMounted(async () => {
 }
 
 @media (max-width: 560px) {
+  .bento-grid {
+    gap: var(--space-md);
+  }
+
+  .bento-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
   .bio-top {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  .portrait-frame {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--radius-lg);
+  }
+
+  .bio-name {
+    font-size: var(--text-xl);
+  }
+
+  .bio-text {
+    font-size: var(--text-sm);
+  }
+
+  .bento-heading {
+    margin-bottom: var(--space-md);
   }
 
   .bento-stats {
     grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
     padding: var(--space-md);
   }
 
+  .stat-box {
+    padding: var(--space-xs) var(--space-sm);
+    min-width: 0;
+  }
+
   .stat-num {
-    font-size: var(--text-2xl);
+    font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  }
+
+  .skills-grid {
+    gap: 6px;
   }
 }
 </style>

@@ -361,10 +361,65 @@ onUnmounted(() => {
 @media (max-width: 640px) {
   .flyers-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .flyer-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .flyer-info {
+    padding: 10px;
+    gap: 4px;
+  }
+
+  .flyer-title {
+    font-size: var(--text-xs);
+  }
+
+  .flyer-tag {
+    font-size: 0.62rem;
+    padding: 2px 7px;
+  }
+
+  .lightbox-overlay {
+    padding: 60px 12px 76px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-content {
+    width: 100%;
+    max-height: 100%;
+  }
+
+  .lightbox-image {
+    max-height: 68dvh;
+  }
+
+  .lightbox-caption h3 {
+    font-size: var(--text-base);
   }
 
   .lightbox-nav {
-    display: none;
+    position: fixed;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 56px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 56px);
   }
 }
 </style>
