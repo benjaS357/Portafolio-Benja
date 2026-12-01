@@ -39,7 +39,8 @@
             {{ t('hero.ctaWhatsapp') }}
           </a>
           <a
-            href="/media/cv/Benjamin_Velazco_CV_1.2.2026.pdf"
+            href="/media/cv/Benjamin_Velazco_CV.pdf"
+            download="Benjamin_Velazco_CV.pdf"
             target="_blank"
             rel="noopener"
             class="btn btn-secondary"
