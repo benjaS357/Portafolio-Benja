@@ -1,4 +1,9 @@
 {
+  "gh-arcaas-art": {
+    "title": "Arcaas Art — Digital Illustration Portfolio",
+    "short_description": "Bilingual editorial portfolio for a digital illustrator with interactive gallery, lightbox, light/dark themes, and quote flow.",
+    "description": "Official web portfolio for Arcaas Art (arcaasart.com), a digital illustration studio crafting bold 90s cartoons, original characters, streetwear, and packaging for brands worldwide. Built with React 19, TypeScript, Vite, Tailwind CSS, and Framer Motion over 145 WebP-optimized images for fast loading. Features Gallery Light / Studio Dark themes, instant EN/ES bilingual switching, a cinematic video hero with 3D tilt and draggable stickers, an editorial gallery of 28 projects with hover-scrubbing, a zoomable lightbox, and a contextual pre-filled commission quote form—deployed on Vercel with Cloudflare DNS."
+  },
   "gh-va-bus": {
     "title": "VA-Bus — Bus Ticket Booking for Aerorutas",
     "short_description": "Web platform for selling and booking bus tickets for Aerorutas.",

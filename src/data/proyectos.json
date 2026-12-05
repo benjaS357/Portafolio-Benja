@@ -1,5 +1,36 @@
 [
   {
+    "id": "gh-arcaas-art",
+    "title": "Arcaas Art - Portafolio de Ilustración Digital",
+    "short_description": "Portafolio editorial bilingüe para ilustrador digital con galería interactiva, lightbox, tema claro/oscuro y cotizador.",
+    "description": "Portafolio web oficial para Arcaas Art (arcaasart.com), estudio de ilustración digital enfocado en marcas, streetwear, personajes y packaging. Construido con React 19, TypeScript, Vite, Tailwind CSS y Framer Motion con carga ultrarrápida sobre 145 imágenes optimizadas en WebP. Incluye modo claro/oscuro (Gallery Light / Studio Dark), cambio bilingüe EN/ES sin recarga, hero cinematográfico en video con efecto 3D tilt y stickers arrastrables, galería editorial de 28 proyectos con hover-scrubbing, lightbox con zoom y formulario de cotización contextual prellenado, desplegado en Vercel con dominio en Cloudflare.",
+    "category": "personal",
+    "subcategory": "web",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Framer Motion"
+    ],
+    "sub_skills": [
+      "Vercel",
+      "Cloudflare",
+      "WebP",
+      "i18n"
+    ],
+    "featured": true,
+    "hidden": false,
+    "image_url": "/media/proyectos/arcaas-art-portfolio.png",
+    "live_url": "https://arcaasart.com/",
+    "repo_url": "",
+    "sort_order": 0,
+    "github_repos": [
+      "BenjiVZ/arcaas-art-portfolio",
+      "arcaasstore-afk/arcaas-art-portfolio"
+    ]
+  },
+  {
     "id": "gh-va-bus",
     "title": "VA-Bus - Reservas de pasajes para Aerorutas",
     "short_description": "Plataforma web de venta y reserva de boletos de autobús para la empresa Aerorutas.",

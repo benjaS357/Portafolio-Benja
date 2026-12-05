@@ -46,6 +46,8 @@ const SIMPLE_SLUGS = {
   'html/css': 'html5',
   bootstrap: 'bootstrap',
   tailwind: 'tailwindcss',
+  'tailwind css': 'tailwindcss',
+  'framer motion': 'framer',
   'chart.js': 'chartdotjs',
   chartjs: 'chartdotjs',
   jwt: 'jsonwebtokens',
