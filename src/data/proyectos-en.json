@@ -4,6 +4,11 @@
     "short_description": "Bilingual editorial portfolio for a digital illustrator with interactive gallery, lightbox, light/dark themes, and quote flow.",
     "description": "Official web portfolio for Arcaas Art (arcaasart.com), a digital illustration studio crafting bold 90s cartoons, original characters, streetwear, and packaging for brands worldwide. Built with React 19, TypeScript, Vite, Tailwind CSS, and Framer Motion over 145 WebP-optimized images for fast loading. Features Gallery Light / Studio Dark themes, instant EN/ES bilingual switching, a cinematic video hero with 3D tilt and draggable stickers, an editorial gallery of 28 projects with hover-scrubbing, a zoomable lightbox, and a contextual pre-filled commission quote form—deployed on Vercel with Cloudflare DNS."
   },
+  "gh-nuestro-mundo-happy": {
+    "title": "Nuestro Mundo Happy (BeHappy) — E-commerce & Backoffice",
+    "short_description": "Decoupled 360° socks e-commerce (BeHappy) with fandom catalog, automated BCV rate sync, cart, and backoffice.",
+    "description": "Decoupled e-commerce platform for Nuestro Mundo Happy (Grupo BeHappy C.A.), a 360° socks store themed around gaming, anime, and pop culture. The Django 5 + Django REST Framework backend manages products, categories, fandoms, orders, bundle promos (3-for-$15), automated official BCV exchange-rate sync for dual USD/VES pricing, and a token-protected corporate backoffice with dashboard, inventory CRUD, order management, and store settings. The React 19, TypeScript, Vite, and Tailwind CSS v4 frontend features fandom search, collection filters, product detail views, and a slide-over cart, supported by Python scraping and WebP media import scripts."
+  },
   "gh-va-bus": {
     "title": "VA-Bus — Bus Ticket Booking for Aerorutas",
     "short_description": "Web platform for selling and booking bus tickets for Aerorutas.",

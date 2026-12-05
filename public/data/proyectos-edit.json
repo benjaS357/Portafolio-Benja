@@ -706,7 +706,7 @@
   {
     "id": "gh-nomina",
     "hidden": false,
-    "featured": true,
+    "featured": false,
     "sub_skills": [
       "SQLite"
     ],
@@ -788,6 +788,38 @@
       "Vite",
       "Tailwind",
       "Framer Motion"
+    ]
+  },
+  {
+    "id": "gh-nuestro-mundo-happy",
+    "hidden": false,
+    "featured": true,
+    "sub_skills": [
+      "Vite",
+      "SQLite",
+      "WebP",
+      "Web scraping",
+      "REST"
+    ],
+    "github_repos": [
+      "BenjiVZ/nuestro-mundo-happy"
+    ],
+    "image_url": "/media/proyectos/nuestro-mundo-happy.png",
+    "live_url": "",
+    "repo_url": "",
+    "sort_order": 80,
+    "title": "Nuestro Mundo Happy (BeHappy) - E-commerce y Backoffice",
+    "short_description": "Tienda online desacoplada de medias 360° (BeHappy) con catálogo por fandoms, tasa BCV automática, carrito y backoffice.",
+    "description": "E-commerce desacoplado para Nuestro Mundo Happy (Grupo BeHappy C.A.), tienda de medias 360° con estética gamer, anime y cultura pop. El backend en Django 5 y Django REST Framework gestiona productos, categorías, fandoms, pedidos, promociones (pack 3x$15), sincronización de tasa oficial BCV para precios en USD/Bs y un backoffice corporativo protegido por token con dashboard, CRUD de inventario, pedidos y ajustes de tienda. El frontend en React 19, TypeScript, Vite y Tailwind CSS v4 ofrece búsqueda por fandom, filtros por colección, detalle de producto y carrito lateral, acompañado de scripts en Python para migrar el inventario e imágenes WebP.",
+    "category": "personal",
+    "subcategory": "web",
+    "tech_stack": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "React",
+      "TypeScript",
+      "Tailwind"
     ]
   }
 ]
