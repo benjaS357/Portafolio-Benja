@@ -31,6 +31,37 @@
     ]
   },
   {
+    "id": "gh-arcaas-store",
+    "title": "Arcaas Store - Streetwear & Heavy Art",
+    "short_description": "Catálogo web mobile-first de streetwear bajo pedido en Venezuela con 3 colecciones, tasa BCV, carrito a WhatsApp y panel admin.",
+    "description": "Tienda y catálogo web oficial para Arcaas Store (arcaasstore.com), marca venezolana de streetwear y heavy art hecha bajo pedido (POD). Construida con React 18, TypeScript, Vite, Tailwind CSS v4 y Framer Motion con 221 imágenes optimizadas a WebP (-81 % de peso) y estética neo-brutalista editorial. Incluye hero carrusel responsive, catálogo interactivo de 15 diseños en 3 colecciones (Navidarcaas, Horror Vol 1 y 1st Drop) con filtros y playlists integradas de Spotify, ficha de producto con 4 vistas HD por color, precios escalonados S–4XL con conversión automática a bolívares según tasa BCV, selector inteligente de tallas/colores y guía de medidas. Incorpora carrito flotante con checkout directo a WhatsApp Business y tickets correlativos (#ARSTORE-XXXX), lookbook callejero con lightbox, FAQ con formulario, 5 políticas legales y panel de administración con PIN, desplegado en Vercel.",
+    "category": "personal",
+    "subcategory": "web",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Framer Motion"
+    ],
+    "sub_skills": [
+      "Vercel",
+      "WhatsApp API",
+      "Spotify",
+      "WebP"
+    ],
+    "featured": true,
+    "hidden": false,
+    "image_url": "/media/proyectos/arcaas-store.jpg",
+    "live_url": "https://arcaasstore.com/",
+    "repo_url": "",
+    "sort_order": 0,
+    "github_repos": [
+      "BenjiVZ/arcaas-store",
+      "arcaasstore-afk/arcaas-store"
+    ]
+  },
+  {
     "id": "gh-nuestro-mundo-happy",
     "title": "Nuestro Mundo Happy (BeHappy) - E-commerce y Backoffice",
     "short_description": "Tienda online desacoplada de medias 360° (BeHappy) con catálogo por fandoms, tasa BCV automática, carrito y backoffice.",

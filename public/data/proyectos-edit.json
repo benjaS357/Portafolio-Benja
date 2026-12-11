@@ -413,7 +413,7 @@
   {
     "id": "gh-auditoria-damasco",
     "hidden": false,
-    "featured": true,
+    "featured": false,
     "sub_skills": [
       "pyodbc",
       "SQLite",
@@ -780,6 +780,37 @@
     "title": "Arcaas Art - Portafolio de Ilustración Digital",
     "short_description": "Portafolio editorial bilingüe para ilustrador digital con galería interactiva, lightbox, tema claro/oscuro y cotizador.",
     "description": "Portafolio web oficial para Arcaas Art (arcaasart.com), estudio de ilustración digital enfocado en marcas, streetwear, personajes y packaging. Construido con React 19, TypeScript, Vite, Tailwind CSS y Framer Motion con carga ultrarrápida sobre 145 imágenes optimizadas en WebP. Incluye modo claro/oscuro (Gallery Light / Studio Dark), cambio bilingüe EN/ES sin recarga, hero cinematográfico en video con efecto 3D tilt y stickers arrastrables, galería editorial de 28 proyectos con hover-scrubbing, lightbox con zoom y formulario de cotización contextual prellenado, desplegado en Vercel con dominio en Cloudflare.",
+    "category": "personal",
+    "subcategory": "web",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Framer Motion"
+    ]
+  },
+  {
+    "id": "gh-arcaas-store",
+    "hidden": false,
+    "featured": true,
+    "sub_skills": [
+      "Vercel",
+      "WhatsApp API",
+      "Spotify",
+      "WebP"
+    ],
+    "github_repos": [
+      "BenjiVZ/arcaas-store",
+      "arcaasstore-afk/arcaas-store"
+    ],
+    "image_url": "/media/proyectos/arcaas-store.jpg",
+    "live_url": "https://arcaasstore.com/",
+    "repo_url": "",
+    "sort_order": 0,
+    "title": "Arcaas Store - Streetwear & Heavy Art",
+    "short_description": "Catálogo web mobile-first de streetwear bajo pedido en Venezuela con 3 colecciones, tasa BCV, carrito a WhatsApp y panel admin.",
+    "description": "Tienda y catálogo web oficial para Arcaas Store (arcaasstore.com), marca venezolana de streetwear y heavy art hecha bajo pedido (POD). Construida con React 18, TypeScript, Vite, Tailwind CSS v4 y Framer Motion con 221 imágenes optimizadas a WebP (-81 % de peso) y estética neo-brutalista editorial. Incluye hero carrusel responsive, catálogo interactivo de 15 diseños en 3 colecciones (Navidarcaas, Horror Vol 1 y 1st Drop) con filtros y playlists integradas de Spotify, ficha de producto con 4 vistas HD por color, precios escalonados S–4XL con conversión automática a bolívares según tasa BCV, selector inteligente de tallas/colores y guía de medidas. Incorpora carrito flotante con checkout directo a WhatsApp Business y tickets correlativos (#ARSTORE-XXXX), lookbook callejero con lightbox, FAQ con formulario, 5 políticas legales y panel de administración con PIN, desplegado en Vercel.",
     "category": "personal",
     "subcategory": "web",
     "tech_stack": [

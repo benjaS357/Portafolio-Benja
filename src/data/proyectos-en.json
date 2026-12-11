@@ -4,6 +4,11 @@
     "short_description": "Bilingual editorial portfolio for a digital illustrator with interactive gallery, lightbox, light/dark themes, and quote flow.",
     "description": "Official web portfolio for Arcaas Art (arcaasart.com), a digital illustration studio crafting bold 90s cartoons, original characters, streetwear, and packaging for brands worldwide. Built with React 19, TypeScript, Vite, Tailwind CSS, and Framer Motion over 145 WebP-optimized images for fast loading. Features Gallery Light / Studio Dark themes, instant EN/ES bilingual switching, a cinematic video hero with 3D tilt and draggable stickers, an editorial gallery of 28 projects with hover-scrubbing, a zoomable lightbox, and a contextual pre-filled commission quote form—deployed on Vercel with Cloudflare DNS."
   },
+  "gh-arcaas-store": {
+    "title": "Arcaas Store — Streetwear & Heavy Art",
+    "short_description": "Mobile-first made-to-order streetwear catalog in Venezuela with 3 drops, BCV rate conversion, WhatsApp checkout, and admin panel.",
+    "description": "Official mobile-first web catalog for Arcaas Store (arcaasstore.com), a Venezuelan print-on-demand streetwear & heavy art brand. Built with React 18, TypeScript, Vite, Tailwind CSS v4, and Framer Motion with 221 WebP-optimized assets (-81% weight) and neo-brutalist editorial styling. Features a responsive hero carousel, an interactive 15-piece catalog across 3 drops (Navidarcaas, Horror Vol 1, and 1st Drop) with live filters and integrated Spotify playlists, 4-angle HD product pages, tiered S–4XL pricing with automatic BCV exchange-rate conversion, smart color/size rules, and an interactive size guide. Includes a floating cart with direct WhatsApp Business checkout and sequential order tickets (#ARSTORE-XXXX), street lookbook with lightbox, FAQ form, 5 legal policies, and a PIN-protected admin panel—deployed on Vercel."
+  },
   "gh-nuestro-mundo-happy": {
     "title": "Nuestro Mundo Happy (BeHappy) — E-commerce & Backoffice",
     "short_description": "Decoupled 360° socks e-commerce (BeHappy) with fandom catalog, automated BCV rate sync, cart, and backoffice.",
