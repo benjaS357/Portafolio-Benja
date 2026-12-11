@@ -87,9 +87,23 @@
           </div>
 
           <div class="project-info">
-            <div class="project-badges">
-              <span class="project-category-badge">{{ getCategoryLabel(project.category) }}</span>
-              <span v-if="project.subcategory" class="project-category-badge sub-badge">{{ getCategoryLabel(project.subcategory) }}</span>
+            <div class="project-card-top">
+              <div class="project-badges">
+                <span class="project-category-badge">{{ getCategoryLabel(project.category) }}</span>
+                <span v-if="project.subcategory" class="project-category-badge sub-badge">{{ getCategoryLabel(project.subcategory) }}</span>
+              </div>
+              <button
+                type="button"
+                class="card-share-btn"
+                :class="{ copied: copiedProjectId === project.id }"
+                :aria-label="t('projects.shareTitle')"
+                :title="copiedProjectId === project.id ? t('projects.linkCopied') : t('projects.shareTitle')"
+                @click.stop="shareProject(project)"
+              >
+                <svg v-if="copiedProjectId === project.id" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span v-if="copiedProjectId === project.id" class="card-share-label">{{ t('projects.copiedToast') }}</span>
+              </button>
             </div>
             <h3 class="project-title">{{ project.title }}</h3>
             <p class="project-desc">{{ project.short_description || project.description }}</p>
@@ -117,7 +131,7 @@
 
       <!-- Project Modal -->
       <Transition name="modal">
-        <div v-if="selectedProject" class="modal-overlay" @click.self="selectedProject = null">
+        <div v-if="selectedProject" class="modal-overlay" @click.self="closeProject">
           <div class="modal project-modal">
             <div class="modal-header">
               <div class="modal-heading">
@@ -128,7 +142,7 @@
                 </div>
                 <h3>{{ selectedProject.title }}</h3>
               </div>
-              <button type="button" class="modal-close" @click="selectedProject = null" :aria-label="t('projects.modalClose')">
+              <button type="button" class="modal-close" @click="closeProject" :aria-label="t('projects.modalClose')">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -174,7 +188,7 @@
             <p v-if="!selectedProject.live_url && !selectedProject.repo_url" class="modal-nolinks">
               {{ t('projects.modalNoLinks') }}
             </p>
-            <div v-else class="modal-actions">
+            <div class="modal-actions">
               <a v-if="selectedProject.live_url" :href="selectedProject.live_url" target="_blank" rel="noopener" class="btn btn-primary">
                 {{ t('projects.modalDemo') }}
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -182,7 +196,41 @@
               <a v-if="selectedProject.repo_url" :href="selectedProject.repo_url" target="_blank" rel="noopener" class="btn btn-secondary">
                 {{ t('projects.modalCode') }}
               </a>
+              <button
+                type="button"
+                class="btn btn-secondary btn-share"
+                :class="{ copied: copiedProjectId === selectedProject.id }"
+                @click="shareProject(selectedProject)"
+              >
+                <svg v-if="copiedProjectId === selectedProject.id" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                {{ copiedProjectId === selectedProject.id ? t('projects.linkCopied') : t('projects.shareLink') }}
+              </button>
+              <button
+                v-if="canNativeShare"
+                type="button"
+                class="btn btn-ghost btn-native-share"
+                :title="t('projects.shareNativeTitle')"
+                :aria-label="t('projects.shareNativeTitle')"
+                @click="nativeShareProject(selectedProject)"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                {{ t('projects.share') }}
+              </button>
             </div>
+          </div>
+        </div>
+      </Transition>
+
+      <!-- Share Copied Toast -->
+      <Transition name="toast">
+        <div v-if="shareToast" class="share-toast" role="status" aria-live="polite">
+          <span class="share-toast-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div class="share-toast-body">
+            <span class="share-toast-title">{{ t('projects.linkCopied') }}</span>
+            <span class="share-toast-url">{{ shareToast.url }}</span>
           </div>
         </div>
       </Transition>
@@ -192,12 +240,15 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useProjects } from '../composables/useProjects'
 import { useI18n } from '../composables/useI18n'
 import { getTechIcon } from '../lib/techIcons'
 
+const route = useRoute()
+const router = useRouter()
 const { projects, loading } = useProjects()
-const { t, localizeProject } = useI18n()
+const { lang, t, localizeProject } = useI18n()
 
 const localizedProjects = computed(() => projects.value.map(p => localizeProject(p)))
 
@@ -327,17 +378,130 @@ function monogram(title = '') {
   return (words[0][0] + words[1][0]).toUpperCase()
 }
 
-function openProject(project) {
-  selectedProject.value = project
+function slugify(value = '') {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }
 
-watch(selectedProject, (val) => {
-  document.body.style.overflow = val ? 'hidden' : ''
+function getProjectShareUrl(project) {
+  const origin = typeof window !== 'undefined' ? window.location.origin : ''
+  return `${origin}/proyecto/${encodeURIComponent(String(project.id))}`
+}
+
+const copiedProjectId = ref(null)
+const shareToast = ref(null)
+let copiedTimer = null
+let toastTimer = null
+const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text)
+    return true
+  }
+  const el = document.createElement('textarea')
+  el.value = text
+  el.setAttribute('readonly', '')
+  el.style.position = 'fixed'
+  el.style.opacity = '0'
+  document.body.appendChild(el)
+  el.select()
+  const ok = document.execCommand('copy')
+  el.remove()
+  return ok
+}
+
+async function shareProject(project) {
+  if (!project) return
+  const url = getProjectShareUrl(project)
+  try {
+    await copyText(url)
+    copiedProjectId.value = project.id
+    shareToast.value = { title: project.title, url }
+    clearTimeout(copiedTimer)
+    clearTimeout(toastTimer)
+    copiedTimer = setTimeout(() => { copiedProjectId.value = null }, 2200)
+    toastTimer = setTimeout(() => { shareToast.value = null }, 3200)
+  } catch { /* ignore clipboard errors */ }
+}
+
+async function nativeShareProject(project) {
+  if (!project || !canNativeShare) return
+  const url = getProjectShareUrl(project)
+  try {
+    await navigator.share({
+      title: `${project.title} — MastersLogic`,
+      text: project.short_description || project.description || project.title,
+      url
+    })
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      shareProject(project)
+    }
+  }
+}
+
+const startedOnDeepLink = Boolean(route.params.id || route.query.proyecto)
+let didInitialDeepLinkScroll = !startedOnDeepLink
+
+function openProject(project) {
+  didInitialDeepLinkScroll = true
+  selectedProject.value = project
+  const targetId = String(project.id)
+  if (route.name === 'project' && String(route.params.id) === targetId) return
+  const nav = route.name === 'project' ? router.replace : router.push
+  nav({ name: 'project', params: { id: targetId } }).catch(() => {})
+}
+
+function closeProject() {
+  selectedProject.value = null
+  if (route.name === 'project' || route.query.proyecto) {
+    router.replace({ name: 'portfolio' }).catch(() => {})
+  }
+}
+
+function syncProjectFromRoute() {
+  const param = route.params.id || route.query.proyecto
+  if (!param) {
+    selectedProjectId.value = null
+    return
+  }
+  if (!localizedProjects.value.length) return
+
+  const needle = String(param).trim()
+  const needleSlug = slugify(needle)
+  const match = localizedProjects.value.find(
+    p => String(p.id) === needle || slugify(p.title) === needleSlug
+  )
+  if (!match) return
+
+  selectedProjectId.value = match.id
+  if (!didInitialDeepLinkScroll) {
+    didInitialDeepLinkScroll = true
+    const section = document.getElementById('projects')
+    if (section) section.scrollIntoView({ behavior: 'auto', block: 'start' })
+  }
+}
+
+watch(
+  [() => route.params.id, () => route.query.proyecto, localizedProjects],
+  () => { syncProjectFromRoute() },
+  { immediate: true }
+)
+
+watch([selectedProject, lang], ([project]) => {
+  document.body.style.overflow = project ? 'hidden' : ''
+  if (typeof document === 'undefined') return
+  document.title = project ? `${project.title} — MastersLogic` : t('meta.title')
 })
 
 function handleKeydown(e) {
   if (e.key === 'Escape' && selectedProject.value) {
-    selectedProject.value = null
+    closeProject()
   }
 }
 
@@ -345,6 +509,8 @@ onMounted(() => window.addEventListener('keydown', handleKeydown))
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   document.body.style.overflow = ''
+  clearTimeout(copiedTimer)
+  clearTimeout(toastTimer)
 })
 </script>
 
@@ -575,11 +741,59 @@ onUnmounted(() => {
   flex: 1;
 }
 
+.project-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: var(--space-sm);
+}
+
+.project-card-top .project-badges {
+  margin-bottom: 0;
+}
+
 .project-badges {
   display: flex;
   gap: 6px;
   margin-bottom: var(--space-sm);
   flex-wrap: wrap;
+}
+
+.card-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.card-share-btn:hover {
+  color: var(--color-accent);
+  border-color: var(--color-border-accent);
+  background: var(--color-accent-subtle);
+}
+
+.card-share-btn.copied {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  padding: 0 10px;
+}
+
+.card-share-label {
+  white-space: nowrap;
 }
 
 .project-category-badge {
@@ -783,12 +997,86 @@ onUnmounted(() => {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-style: italic;
+  margin-bottom: var(--space-md);
 }
 
 .modal-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-share.copied {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.btn-native-share {
+  border: 1px solid var(--color-border);
+}
+
+/* Share Toast */
+.share-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 10px 16px;
+  background: var(--color-bg-elevated);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.share-toast-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--color-success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.share-toast-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.share-toast-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.share-toast-url {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 14px);
 }
 
 .sk-card {
@@ -884,6 +1172,10 @@ onUnmounted(() => {
 
   .modal-actions .btn {
     width: 100%;
+  }
+
+  .share-toast {
+    bottom: 76px;
   }
 }
 </style>

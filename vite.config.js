@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -116,7 +116,30 @@ function adminLocal() {
   }
 }
 
+// Inyecta el dominio absoluto en las meta tags Open Graph de index.html.
+// En Vercel toma automaticamente VERCEL_PROJECT_PRODUCTION_URL (o VERCEL_URL),
+// y se puede sobreescribir con VITE_SITE_URL (.env o Vercel Environment Variables).
+function injectSiteUrl(mode) {
+  const env = loadEnv(mode, raiz, '')
+  const fromEnv = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || '').trim()
+  const fromVercelProd = (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').trim()
+  const fromVercelPreview = (process.env.VERCEL_URL || '').trim()
+  const raw = fromEnv || (fromVercelProd ? `https://${fromVercelProd}` : '') || (fromVercelPreview ? `https://${fromVercelPreview}` : '')
+  const siteUrl = raw.replace(/\/+$/, '')
+
+  return {
+    name: 'inject-site-url',
+    transformIndexHtml(html) {
+      let out = html.replaceAll('%SITE_URL%', siteUrl)
+      if (!siteUrl) {
+        out = out.replace(/\s*<link rel="canonical" href="\/" \/>\r?\n?/, '\n')
+      }
+      return out
+    }
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [vue(), adminLocal()],
-})
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), adminLocal(), injectSiteUrl(mode)],
+}))

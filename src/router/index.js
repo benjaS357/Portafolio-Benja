@@ -8,6 +8,12 @@ const routes = [
     component: PortfolioView
   },
   {
+    // Enlace directo a un proyecto especifico (abre su modal automaticamente)
+    path: '/proyecto/:id',
+    name: 'project',
+    component: PortfolioView
+  },
+  {
     path: '/admin',
     name: 'admin',
     component: () => import('../views/AdminView.vue')
@@ -24,6 +30,13 @@ const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior(to, from, savedPosition) {
+    // Abrir o cerrar un modal de proyecto cambia la URL sin mover el scroll
+    const isPortfolioModalNav =
+      (to.name === 'project' || to.name === 'portfolio') &&
+      (from.name === 'project' || from.name === 'portfolio') &&
+      !to.hash
+    if (isPortfolioModalNav) return false
+
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth' }
     }

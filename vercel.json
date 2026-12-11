@@ -1,5 +1,31 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/og.js": {
+      "includeFiles": "{dist/index.html,src/data/proyectos.json,public/data/proyectos-edit.json}"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i).*(whatsapp|facebookexternalhit|facebot|twitterbot|linkedinbot|telegrambot|discordbot|slackbot|skypeuripreview|pinterest|applebot|embedly|vkshare|outbrain|quora|googlebot|bingbot|duckduckbot|meta-externalagent|bluesky|mastodon).*"
+          }
+        }
+      ],
+      "destination": "/api/og"
+    },
+    {
+      "source": "/proyecto/:id",
+      "destination": "/api/og?id=:id"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
