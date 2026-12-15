@@ -2,22 +2,22 @@
   {
     "id": 5,
     "empresa": "Damasco",
-    "cargo": "Desarrollador",
+    "cargo": "Desarrollador Backend & Automatización",
     "ubicacion": "Caracas, Venezuela",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": null,
-    "descripcion": "• Desarrollo de soluciones tecnológicas para la automatización de flujos de trabajo y procesos internos.\n• Integración de API de SAP con software a medida para la sincronización y optimización de datos.\n• Diseño e implementación de automatizaciones complejas utilizando n8n.\n• Diagnóstico y optimización de procesos operativos, incrementando la eficiencia de la empresa.",
+    "descripcion": "• Desarrollo de soluciones tecnológicas para la automatización e integración de flujos de trabajo operativos e internos.\n• Integración de portales empresariales en SAP Business One con software a medida para la sincronización eficiente de datos.\n• Diseño e implementación de flujos de automatización complejos utilizando n8n y Kommo CRM, optimizando los procesos operativos de la empresa.\n• Integraciones con plataformas externas de KYC, banca nacional y mensajería: Veridas, MetaMap/Incode, Ventia/Mixia, R4, Mercantil, BNC, Infosen y Resend.\n• Soporte de infraestructura en Cloudflare y servidores Ubuntu, QA de integraciones y desarrollo interno.",
     "actual": true,
     "orden": 1
   },
   {
     "id": 3,
     "empresa": "SIMAX (IVOO)",
-    "cargo": "Técnico en Garantía",
+    "cargo": "Técnico en Garantía & Soporte TI",
     "ubicacion": "Caracas, Venezuela",
     "fecha_inicio": "2025-06-01",
     "fecha_fin": "2026-01-31",
-    "descripcion": "• Gestión integral de casos de garantía, desde la recepción del cliente hasta la resolución final.\n• Diagnóstico y reparación de equipos.\n• Soporte técnico y reparación de productos de tecnología.\n• Uso de sistemas internos para la gestión de inventario de repuestos y seguimiento de casos.",
+    "descripcion": "• Gestión integral y resolución de casos de garantía, diagnóstico especializado y reparación de equipos de tecnología.\n• Mantenimiento de infraestructura tecnológica y soporte técnico directo a productos informáticos.\n• Manejo de sistemas internos de inventario de repuestos y control operativo de casos.",
     "actual": false,
     "orden": 2
   },
@@ -28,9 +28,8 @@
     "ubicacion": "Caracas, Venezuela",
     "fecha_inicio": "2024-10-01",
     "fecha_fin": "2024-11-30",
-    "descripcion": "Soporte especializado y desarrollo de soluciones tecnológicas:\n\n• Soporte en la implementación de sistemas de gestión de TI (osTicket, OCSInventory)\n• Desarrollo de herramientas internas personalizadas con Python utilizando Flask y Pandas\n• Automatización de reportes del centro comercial para optimizar procesos administrativos\n• Colaboración en proyectos de infraestructura tecnológica y soporte técnico\n• Documentación técnica y capacitación de usuarios finales\n• Automatización exitosa reduciendo tiempo de generación de reportes en 60%",
+    "descripcion": "• Desarrollo de herramientas e integraciones internas en Python (Flask, Pandas) para automatizar reportes del centro comercial, reduciendo el tiempo de generación en un 60 %.\n• Soporte en la implementación de plataformas corporativas de gestión de TI (osTicket, OCS Inventory).\n• Colaboración en infraestructura tecnológica, documentación técnica y capacitación a usuarios finales.",
     "actual": false,
-    "orden": 2
+    "orden": 3
   }
 ]
-

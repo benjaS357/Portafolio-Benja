@@ -64,15 +64,16 @@ const messages = {
       title: 'Sobre',
       titleAccent: 'Mí',
       yearsLabel: 'Años de experiencia',
-      bio: 'Desarrollador Backend & Full Stack con más de tres años de experiencia y una sólida trayectoria en automatización empresarial y soporte técnico. Especializado en diseñar software a medida, integraciones con SAP Business One, flujos con n8n, pasarelas de pago y agentes de IA para optimizar la eficiencia operativa. Nivel de inglés avanzado (7/9), enfocado en resolución de problemas, arquitectura limpia y entrega continua.',
+      bio: 'Desarrollador Backend & Full Stack con más de 3 años de experiencia construyendo software a medida, integraciones corporativas y automatizaciones de alto impacto. Especializado en Python (Django, DRF, FastAPI), TypeScript/Node.js, React/Vue y ASP.NET Core, conectando SAP Business One, APIs bancarias y de verificación de identidad (KYC), orquestación con n8n/Kommo y agentes de IA con Gemini, Claude y CrewAI sobre servidores Ubuntu, Docker y Cloudflare. Nivel de inglés B2 técnico profesional, enfocado en arquitectura limpia, confiabilidad en producción y entrega continua.',
       pillarsTitle: 'Enfoque Principal',
       pillars: [
-        { title: 'Backend & APIs Robustas', desc: 'Django, FastAPI, ASP.NET Core y SQL Server / PostgreSQL listos para producción.' },
-        { title: 'Automatización & SAP', desc: 'Orquestación con n8n, Service Layer de SAP Business One y sincronización de datos.' },
-        { title: 'IA Aplicada a Negocios', desc: 'Agentes con Gemini, Claude, CrewAI y Rasa conectados a tus datos internos.' },
-        { title: 'Web, Móvil & Escritorio', desc: 'Interfaces en Vue, React, Flutter y Electron diseñadas para uso diario real.' }
+        { title: 'Backend & APIs Robustas', desc: 'Django, DRF, FastAPI, Node.js/TypeScript y ASP.NET Core sobre PostgreSQL y SQL Server.' },
+        { title: 'Automatización, SAP & KYC', desc: 'Orquestación con n8n y Kommo, SAP Business One, APIs bancarias y verificación de identidad.' },
+        { title: 'IA Aplicada a Negocios', desc: 'Agentes y asistentes con Gemini, Claude y CrewAI conectados a datos internos.' },
+        { title: 'Web, Móvil & Infraestructura', desc: 'React, Vue, Next.js y Flutter desplegados sobre Ubuntu, Docker, Nginx y Cloudflare.' }
       ],
       stackTitle: 'Stack Tecnológico',
+      toolsWord: 'herramientas',
       stats: {
         projects: 'Proyectos construidos',
         companies: 'Empresas impactadas',
@@ -227,15 +228,16 @@ const messages = {
       title: 'About',
       titleAccent: 'Me',
       yearsLabel: 'Years of experience',
-      bio: 'Backend & Full Stack Developer with 3+ years of experience and a strong background in business automation and technical support. Specialized in building custom software, SAP Business One integrations, n8n workflows, payment gateways, and AI agents to boost operational efficiency. Advanced English proficiency (7/9), driven by clean architecture, problem-solving, and continuous delivery.',
+      bio: 'Backend & Full Stack Developer with 3+ years of experience building custom enterprise software, mission-critical API integrations, and high-impact operational automations. Specialized in Python (Django, DRF, FastAPI), TypeScript/Node.js, React/Vue, and ASP.NET Core—connecting SAP Business One, banking & KYC identity APIs, n8n/Kommo workflows, and AI agents with Gemini, Claude, and CrewAI on Ubuntu servers, Docker, and Cloudflare. Technical B2 English proficiency, focused on clean architecture, production reliability, and continuous delivery.',
       pillarsTitle: 'Core Focus',
       pillars: [
-        { title: 'Robust Backend & APIs', desc: 'Production-ready Django, FastAPI, ASP.NET Core, and SQL Server / PostgreSQL systems.' },
-        { title: 'Automation & SAP', desc: 'n8n workflow orchestration, SAP Business One Service Layer, and data sync pipelines.' },
-        { title: 'Applied Business AI', desc: 'Custom agents with Gemini, Claude, CrewAI, and Rasa connected to internal data.' },
-        { title: 'Web, Mobile & Desktop', desc: 'Polished Vue, React, Flutter, and Electron interfaces built for daily operations.' }
+        { title: 'Robust Backend & APIs', desc: 'Django, DRF, FastAPI, Node.js/TypeScript, and ASP.NET Core on PostgreSQL & SQL Server.' },
+        { title: 'Automation, SAP & KYC', desc: 'n8n & Kommo orchestration, SAP Business One, banking APIs, and identity verification.' },
+        { title: 'Applied Business AI', desc: 'Custom agents with Gemini, Claude, and CrewAI connected to internal enterprise data.' },
+        { title: 'Web, Mobile & Cloud Infra', desc: 'React, Vue, Next.js, and Flutter deployed across Ubuntu, Docker, Nginx, and Cloudflare.' }
       ],
       stackTitle: 'Tech Stack',
+      toolsWord: 'tools',
       stats: {
         projects: 'Projects delivered',
         companies: 'Companies impacted',
@@ -345,46 +347,43 @@ const messages = {
 // English overrides for dynamic records (works whether data comes from local JSON or Supabase)
 const EXPERIENCE_EN = {
   '5': {
-    title: 'Software Developer',
+    title: 'Backend & Automation Developer',
     period: 'Jan 2026 — Present',
     tasks: [
-      'Development of technological solutions for workflow automation and internal business processes.',
-      'SAP Business One API integration with custom software for data synchronization and optimization.',
-      'Design and implementation of complex multi-step automations using n8n.',
-      'Diagnosis and optimization of operational workflows, boosting company-wide efficiency.'
+      'Development of technological solutions for workflow automation and internal business process integration.',
+      'Integration of SAP Business One enterprise portals with custom software for reliable data synchronization.',
+      'Design and implementation of complex multi-step automations using n8n and Kommo CRM to boost operational efficiency.',
+      'Third-party integrations across KYC, national banking, and messaging platforms: Veridas, MetaMap/Incode, Ventia/Mixia, R4, Mercantil, BNC, Infosen, and Resend.',
+      'Infrastructure support on Cloudflare and Ubuntu servers, integration QA, and internal software engineering.'
     ],
-    techs: ['Python', 'Django', 'SAP', 'n8n', 'SQL Server', 'FastAPI', 'Vue.js']
+    techs: ['Python', 'Django', 'FastAPI', 'Node.js', 'TypeScript', 'SAP', 'SQL Server', 'n8n', 'Gemini', 'Cloudflare', 'Docker', 'Linux']
   },
   '3': {
-    title: 'Warranty & Technical Specialist',
+    title: 'Warranty & IT Support Specialist',
     period: 'Jun 2025 — Jan 2026',
     tasks: [
-      'End-to-end warranty case management from customer intake through final resolution.',
-      'Hardware diagnostics and repair of electronic devices.',
-      'Technical support and troubleshooting for consumer technology products.',
-      'Operation of internal systems for spare parts inventory and case tracking.'
+      'End-to-end warranty case management, specialized hardware diagnostics, and repair of consumer technology devices.',
+      'IT infrastructure maintenance and direct technical support for computing equipment.',
+      'Operation of internal spare-parts inventory systems and operational case tracking.'
     ],
-    techs: ['Hardware', 'Diagnostics', 'Inventory', 'Technical Support']
+    techs: ['Hardware', 'Diagnostics', 'Inventory', 'IT Support']
   },
   '4': {
     title: 'IT Intern',
     period: 'Oct 2024 — Nov 2024',
     tasks: [
-      'Supported deployment of IT management systems (osTicket, OCS Inventory).',
-      'Built custom internal tools in Python using Flask and Pandas.',
-      'Automated shopping mall operational reports to streamline administrative workflows.',
-      'Collaborated on IT infrastructure and technical support projects.',
-      'Created technical documentation and trained end users.',
-      'Successfully reduced report generation time by 60% through automation.'
+      'Built custom internal tools and integrations in Python (Flask, Pandas) to automate shopping mall reports, cutting report generation time by 60%.',
+      'Supported deployment and configuration of corporate IT management platforms (osTicket, OCS Inventory).',
+      'Collaborated on IT infrastructure initiatives, technical documentation, and end-user training.'
     ],
-    techs: ['Python', 'Flask', 'Pandas', 'MySQL', 'OCS Inventory', 'osTicket']
+    techs: ['Python', 'Flask', 'Pandas', 'MySQL', 'osTicket', 'OCS Inventory']
   }
 }
 
 const EXPERIENCE_ES_TECHS = {
-  '5': ['Python', 'Django', 'SAP', 'n8n', 'SQL Server', 'FastAPI', 'Vue.js'],
-  '3': ['Hardware', 'Diagnóstico', 'Inventario', 'Soporte Técnico'],
-  '4': ['Python', 'Flask', 'Pandas', 'MySQL', 'OCS Inventory', 'osTicket']
+  '5': ['Python', 'Django', 'FastAPI', 'Node.js', 'TypeScript', 'SAP', 'SQL Server', 'n8n', 'Gemini', 'Cloudflare', 'Docker', 'Linux'],
+  '3': ['Hardware', 'Diagnóstico', 'Inventario', 'Soporte TI'],
+  '4': ['Python', 'Flask', 'Pandas', 'MySQL', 'osTicket', 'OCS Inventory']
 }
 
 const SERVICES_EN = {

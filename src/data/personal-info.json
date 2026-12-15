@@ -3,19 +3,18 @@
     "id": 5,
     "nombre": "Benjamin",
     "apellido": "Velazco",
-    "titulo": "Desarrollador | Técnico en Informática",
-    "descripcion_corta": "Desarrollador con más de un año de experiencia en soporte técnico y automatización empresarial. Experto en diagnóstico de hardware e implementación de soluciones de software.",
-    "sobre_mi": "Desarrollador Backend con más de tres años de experiencia y una sólida trayectoria en soporte técnico y automatización\r\nempresarial. Especializado en el diagnóstico de hardware y en la implementación de soluciones de software para\r\noptimizar la eficiencia operativa. Poseo un dominio avanzado de herramientas como Django, SQL, n8n y la gestión de APIs.\r\nCuento con un nivel de inglés (7/9) y me destaco por mis aptitudes en adaptabilidad, resolución de problemas, capacidad\r\nde autoaprendizaje y trabajo en equipo, siempre enfocado en la mejora continua.",
+    "titulo": "Desarrollador Backend & Full Stack · Especialista en Automatización",
+    "descripcion_corta": "Desarrollador Backend & Full Stack con más de 3 años de experiencia construyendo software a medida, integraciones SAP, APIs bancarias/KYC y automatizaciones con IA.",
+    "sobre_mi": "Desarrollador Backend & Full Stack con más de 3 años de experiencia construyendo software a medida, integraciones corporativas y automatizaciones de alto impacto. Especializado en Python (Django, DRF, FastAPI), TypeScript/Node.js, React/Vue y ASP.NET Core, conectando SAP Business One, APIs bancarias y de verificación de identidad (KYC), orquestación con n8n/Kommo y agentes de IA con Gemini, Claude y CrewAI sobre servidores Ubuntu, Docker y Cloudflare. Nivel de inglés B2 técnico profesional, enfocado en arquitectura limpia, confiabilidad en producción y entrega continua.",
     "foto_perfil": "https://1000.masterslogic.com/media/perfil/splash_bLWDIpZ.png",
-    "cv_archivo": "https://1000.masterslogic.com/media/cv/Benjamin_Velazco_CV_1_JoGyr2n.2.2026.pdf",
+    "cv_archivo": "/media/cv/Benjamin_Velazco_CV.pdf",
     "email": "benjaminvelazco.01@gmail.com",
     "telefono": "+58 (422) 1647956",
-    "direccion": "Av Fuerzas Armadas, Parroquia San José, Caracas 1010, Venezuela",
-    "linkedin": "https://www.linkedin.com/in/benjamin-velazco-093037293/",
+    "direccion": "Edo. Miranda / Caracas, Venezuela",
+    "linkedin": "https://www.linkedin.com/in/benjamin-vz-velazco",
     "github": "https://github.com/BenjiVZ",
     "github_alt": "https://github.com/benjaS357",
     "youtube": "",
     "whatsapp": "+584221647956"
   }
 ]
-

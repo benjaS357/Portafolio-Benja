@@ -66,7 +66,7 @@
             <span class="stat-lbl">{{ t('about.stats.years') }}</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num">B2+ / 7/9</span>
+            <span class="stat-num">B2</span>
             <span class="stat-lbl">{{ t('about.stats.english') }}</span>
           </div>
         </div>
@@ -75,7 +75,7 @@
         <div class="bento-card bento-stack" v-reveal="160" v-spotlight>
           <div class="stack-header">
             <h3 class="bento-heading">{{ t('about.stackTitle') }}</h3>
-            <span class="stack-count">{{ skillList.length }} tools</span>
+            <span class="stack-count">{{ skillList.length }} {{ t('about.toolsWord') }}</span>
           </div>
           <div class="skills-grid">
             <span v-for="(skill, i) in skillList" :key="i" class="tech-tag">
@@ -120,9 +120,10 @@ const companiesCount = computed(() => {
 })
 
 const defaultSkills = [
-  'Python', 'Django', 'FastAPI', 'Flask', 'JavaScript', 'Vue.js', 'React', 'Next.js',
-  'Flutter', 'Dart', 'C#', 'ASP.NET Core', 'SQL Server', 'PostgreSQL', 'MySQL',
-  'SAP', 'n8n', 'Docker', 'Gemini', 'Claude', 'CrewAI', 'Rasa', 'Odoo', 'Cloudflare'
+  'Python', 'Django', 'Django REST Framework', 'FastAPI', 'Flask', 'TypeScript', 'JavaScript', 'Node.js',
+  'React', 'Vue.js', 'Next.js', 'Tailwind', 'Flutter', 'Dart', 'C#', 'ASP.NET Core',
+  'PostgreSQL', 'SQL Server', 'MySQL', 'MongoDB', 'Redis', 'Supabase',
+  'SAP', 'n8n', 'Gemini', 'Claude', 'CrewAI', 'Docker', 'Cloudflare', 'Linux', 'Nginx', 'GitHub'
 ]
 
 const skillList = computed(() => {
